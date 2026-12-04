@@ -1962,3 +1962,12 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   source: https://github.com/ROCKNIX/distribution/blob/abfdcfb57ff42180a50fca60a2a150641608d57e/projects/ROCKNIX/devices/SM8550/patches/linux/0508-ROCKNIX-rp6-panel-frame-length-calibration.patch
   upstream: local
   notes: Armada reimplements the RP6 interface for the Odin 3 Portal, whose init sequence reaches B1 through offset writes.
+
+- `patches/1459-phy-qcom-qmp-combo-Add-PM-suspend-resume-callbacks.patch`
+  source: https://github.com/qualcomm-linux/kernel/commit/0d348e9f0a31
+  upstream: https://lore.kernel.org/all/20261022104321.306679-2-prashanth.k@oss.qualcomm.com/
+  notes: Test only (qcom-next FROMLIST, not yet reviewed). Gates the USB/DP combo PHY clocks at system suspend when the PHY is still runtime-active, i.e. with something plugged into USB-C.
+- `patches/1460-phy-qcom-qmp-usb-Add-PM-suspend-resume-callbacks.patch`
+  source: https://github.com/qualcomm-linux/kernel/commit/453569726aa1
+  upstream: https://lore.kernel.org/all/20261022104321.306679-3-prashanth.k@oss.qualcomm.com/
+  notes: Test only, same as 1459 for the USB-only QMP PHY (SM8250 second port).

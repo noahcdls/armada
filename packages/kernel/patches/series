@@ -568,3 +568,7 @@ v9_20260801_sachin_garg_media_iris_cache_work_mode_in_iris_set_stage.patch
 1456-soc-qcom-aoss-Fix-the-prevent_aoss_sleep-message.patch
 1457-soc-qcom-aoss-fix-cooling-device-use-after-free-on-t.patch
 1458-drm-msm-a8xx-Fix-1-2b-alpha-filtering-precision.patch
+
+# ============== TEST: USB PHY clocks off across system suspend (qcom-next FROMLIST, unreviewed) ==============
+1459-phy-qcom-qmp-combo-Add-PM-suspend-resume-callbacks.patch
+1460-phy-qcom-qmp-usb-Add-PM-suspend-resume-callbacks.patch
