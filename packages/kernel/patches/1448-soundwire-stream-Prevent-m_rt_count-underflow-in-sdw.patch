@@ -1,0 +1,66 @@
+From 9706b821199eed1189d7ec9b17625ca07abe5248 Mon Sep 17 00:00:00 2001
+From: Lee Jones <lee@kernel.org>
+Date: Mon, 23 Nov 2026 07:54:24 +0000
+Subject: [PATCH] soundwire: stream: Prevent m_rt_count underflow in
+ sdw_stream_remove_master()
+
+stream->m_rt_count is incremented in sdw_stream_add_master() after
+sdw_master_port_alloc() succeeds.  However, sdw_stream_add_slave() can
+allocate a master runtime without allocating master ports, and
+sdw_master_port_alloc() can fail after partially populating
+m_rt->port_list.  When sdw_stream_remove_master() subsequently tears
+down the stream, it unconditionally decrements stream->m_rt_count,
+underflowing the counter when master ports were never allocated.
+
+Free any partially allocated master ports on allocation failure in
+sdw_master_port_alloc(), and only increment and decrement
+stream->m_rt_count when master ports are allocated.
+
+Closes: https://sashiko.dev/#/bug/linux-bce288e6-c97f-46dd-9fc3-023c33d56f36
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Tested-by: HyeongJun An <sammiee5311@gmail.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261123075522.405347-4-lee@kernel.org
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+---
+ drivers/soundwire/stream.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/soundwire/stream.c b/drivers/soundwire/stream.c
+index f106a877d7b2..b280494c7b6c 100644
+--- a/drivers/soundwire/stream.c
++++ b/drivers/soundwire/stream.c
+@@ -1113,8 +1113,10 @@ static int sdw_master_port_alloc(struct sdw_master_runtime *m_rt,
+ 	/* Iterate for number of ports to perform initialization */
+ 	for (i = 0; i < num_ports; i++) {
+ 		p_rt = sdw_port_alloc(&m_rt->port_list);
+-		if (!p_rt)
++		if (!p_rt) {
++			sdw_master_port_free(m_rt);
+ 			return -ENOMEM;
++		}
+ 	}
+ 
+ 	return 0;
+@@ -2061,7 +2063,8 @@ int sdw_stream_add_master(struct sdw_bus *bus,
+ 		if (ret)
+ 			goto alloc_error;
+ 
+-		stream->m_rt_count++;
++		if (sdw_master_port_allocated(m_rt))
++			stream->m_rt_count++;
+ 	}
+ 
+ 	ret = sdw_master_rt_config(m_rt, stream_config);
+@@ -2108,9 +2111,10 @@ int sdw_stream_remove_master(struct sdw_bus *bus,
+ 		if (m_rt->bus != bus)
+ 			continue;
+ 
++		if (sdw_master_port_allocated(m_rt))
++			stream->m_rt_count--;
+ 		sdw_master_port_free(m_rt);
+ 		sdw_master_rt_free(m_rt, stream);
+-		stream->m_rt_count--;
+ 	}
+ 
+ 	if (list_empty(&stream->master_list))

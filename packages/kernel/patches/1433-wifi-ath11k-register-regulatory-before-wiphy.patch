@@ -1,0 +1,49 @@
+From d99a4ad49d951a65d50314e52cae5026cea453f1 Mon Sep 17 00:00:00 2001
+From: Johannes Berg <johannes.berg@intel.com>
+Date: Thu, 5 Nov 2026 08:23:51 +0100
+Subject: [PATCH] wifi: ath11k: register regulatory before wiphy
+
+This order is going to become required, since userspace
+can query the regulatory in the window between the two
+registrations.
+
+Acked-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261105072451.1710800-10-johannes@sipsolutions.net
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+---
+ drivers/net/wireless/ath/ath11k/mac.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 421f9b1f1fb7..b9d97f9e7792 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -10734,6 +10734,13 @@ static int __ath11k_mac_register(struct ath11k *ar)
+ 	    ab->hw_params.bios_sar_capa)
+ 		ar->hw->wiphy->sar_capa = ab->hw_params.bios_sar_capa;
+ 
++	/* Apply the regd received during initialization. */
++	ret = ath11k_regd_update(ar);
++	if (ret) {
++		ath11k_err(ar->ab, "ath11k regd update failed: %d\n", ret);
++		goto err_free_if_combs;
++	}
++
+ 	ret = ieee80211_register_hw(ar->hw);
+ 	if (ret) {
+ 		ath11k_err(ar->ab, "ieee80211 registration failed: %d\n", ret);
+@@ -10748,13 +10755,6 @@ static int __ath11k_mac_register(struct ath11k *ar)
+ 		 */
+ 		ar->hw->wiphy->interface_modes &= ~BIT(NL80211_IFTYPE_MONITOR);
+ 
+-	/* Apply the regd received during initialization */
+-	ret = ath11k_regd_update(ar);
+-	if (ret) {
+-		ath11k_err(ar->ab, "ath11k regd update failed: %d\n", ret);
+-		goto err_unregister_hw;
+-	}
+-
+ 	if (ab->hw_params.current_cc_support && ab->new_alpha2[0]) {
+ 		memcpy(&ar->alpha2, ab->new_alpha2, 2);
+ 		ret = ath11k_reg_set_cc(ar);

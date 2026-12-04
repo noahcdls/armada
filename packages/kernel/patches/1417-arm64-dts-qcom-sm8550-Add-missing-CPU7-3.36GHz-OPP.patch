@@ -1,0 +1,37 @@
+From 2fd7a169faf3a87cdc22a15bf55fb00cb621a522 Mon Sep 17 00:00:00 2001
+From: Nizat Mikayilli <nacht@dxdmail.cc>
+Date: Wed, 4 Nov 2026 20:41:49 +0100
+Subject: [PATCH] arm64: dts: qcom: sm8550: Add missing CPU7 3.36GHz
+ OPP
+
+The cpufreq LUT on the Samsung Galaxy Tab S9 Wi-Fi has a 3.36GHz boost
+entry for CPU7 without a matching OPP, so the frequency is dropped:
+
+cpu cpu7: Voltage update failed freq=3360000
+cpu cpu7: failed to update OPP for freq=3360000
+
+Fixes: 3f5dcc05cd33 ("arm64: dts: qcom: sm8550: add cpu OPP table with DDR, LLCC & L3 bandwidths")
+Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261104-sm8550-prime-3p36ghz-v1-1-c72630265379@dxdmail.cc
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+---
+ arch/arm64/boot/dts/qcom/sm8550.dtsi | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+index 8267b3c561e8..d730a3de21ba 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+@@ -753,6 +753,11 @@ opp-3187200000 {
+ 			opp-hz = /bits/ 64 <3187200000>;
+ 			opp-peak-kBps = <(933000 * 16) (3686000 * 4) (1689600 * 32)>;
+ 		};
++
++		opp-3360000000 {
++			opp-hz = /bits/ 64 <3360000000>;
++			opp-peak-kBps = <(933000 * 16) (3686000 * 4) (1689600 * 32)>;
++		};
+ 	};
+ 
+ 	pmu-a510 {

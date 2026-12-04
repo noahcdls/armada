@@ -1,0 +1,37 @@
+From 47a3fcf741dccd7ac07d0668588640044fd1daae Mon Sep 17 00:00:00 2001
+From: Johannes Berg <johannes.berg@intel.com>
+Date: Thu, 5 Nov 2026 08:23:52 +0100
+Subject: [PATCH] wifi: ath12k: register regulatory before wiphy
+
+Soon cfg80211 is going to require self-managed wiphys
+to have their own regdomain before registration. Add
+one for ath12k, but keep the old regdomain update due
+to potential races with user hints.
+
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261105072451.1710800-11-johannes@sipsolutions.net
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+---
+ drivers/net/wireless/ath/ath12k/mac.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 3814c29f29d5..d4849df22f0c 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -15428,6 +15428,14 @@ static int ath12k_mac_hw_register(struct ath12k_hw *ah)
+ 	for_each_ar(ah, ar, i)
+ 		complete_all(&ar->regd_update_completed);
+ 
++	for_each_ar(ah, ar, i) {
++		ret = ath12k_regd_update(ar, true);
++		if (ret) {
++			ath12k_err(ar->ab, "ath12k regd update failed: %d\n", ret);
++			goto err_cleanup_if_combs;
++		}
++	}
++
+ 	ret = ieee80211_register_hw(hw);
+ 	if (ret) {
+ 		ath12k_err(ab, "ieee80211 registration failed: %d\n", ret);

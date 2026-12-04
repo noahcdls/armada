@@ -1,0 +1,29 @@
+From 303b54549f40401b9c6e6036226b81a57ec9127c Mon Sep 17 00:00:00 2001
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Date: Wed, 4 Nov 2026 19:43:29 +0100
+Subject: [PATCH] soc: qcom: pmic_pdcharger_ulog: Match on SoCCP
+
+The battery management firmware, as well as the logging service, is
+provided by SoCCP on most SoCs that feature one. Add the match entry to
+enable logging on such platforms.
+
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261104-topic-soccp_ulog-v1-1-e6e108ad049e@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+---
+ drivers/soc/qcom/pmic_pdcharger_ulog.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/soc/qcom/pmic_pdcharger_ulog.c b/drivers/soc/qcom/pmic_pdcharger_ulog.c
+index 06cd9c4411c2..b063c3295708 100644
+--- a/drivers/soc/qcom/pmic_pdcharger_ulog.c
++++ b/drivers/soc/qcom/pmic_pdcharger_ulog.c
+@@ -148,6 +148,7 @@ static void pmic_pdcharger_ulog_rpmsg_remove(struct rpmsg_device *rpdev)
+ 
+ static const struct rpmsg_device_id pmic_pdcharger_ulog_rpmsg_id_match[] = {
+ 	{ "PMIC_LOGS_ADSP_APPS" },
++	{ "PMIC_LOGS_SOCCP_APPS" },
+ 	{}
+ };
+ /*
