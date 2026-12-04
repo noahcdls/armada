@@ -4,7 +4,6 @@ ARG BASE_IMAGE=quay.io/fedora/fedora-bootc:44
 # Package images, resolved by content hash. The Packages workflow publishes each
 # as ghcr.io/<owner>/armada/pkg/<name>:<tag>, tagged by packages/package-hash.sh
 # from that package's sources, and passes the refs in as build args.
-
 ARG STEAM_BOOTSTRAP_REF
 ARG FEX_REF
 ARG FEX_ROOTFS_ARCHLINUX_REF
@@ -30,6 +29,7 @@ ARG MESA_ANDROID_REF
 ARG LEPTON_REF
 ARG MESA_X86_REF
 ARG EXTEST_REF
+ARG QCOM_VA_DRIVER_REF
 ARG ARMADA_AURORA_REF
 ARG ARMADA_SPLASH_REF
 ARG ARMADA_LOGOS_REF
@@ -40,37 +40,71 @@ ARG DTBLOADER_REF
 ARG UMTP_RESPONDER_REF
 
 FROM ${STEAM_BOOTSTRAP_REF} AS steam-bootstrap
+
 FROM ${FEX_REF} AS fex
+
 FROM ${FEX_ROOTFS_ARCHLINUX_REF} AS fex-rootfs-archlinux
+
 FROM ${MESA_REF} AS mesa
+
 FROM ${MANGOHUD_REF} AS mangohud
+
 FROM ${GAMESCOPE_REF} AS gamescope
+
 FROM ${GAMESCOPE_SESSION_REF} AS gamescope-session
+
 FROM ${GAMESCOPE_SESSION_STEAM_REF} AS gamescope-session-steam
+
 FROM ${KWIN_REF} AS kwin
+
 FROM ${POWERDEVIL_REF} AS powerdevil
+
 FROM ${PROTON_CACHYOS_REF} AS proton-cachyos
+
 FROM ${PROTONTRICKS_REF} AS protontricks
+
 FROM ${KERNEL_REF} AS kernel
+
 FROM ${INPUTPLUMBER_REF} AS inputplumber
+
 FROM ${LIBSSC_REF} AS libssc
+
 FROM ${HEXAGONRPC_REF} AS hexagonrpc
+
 FROM ${STEAMOS_MANAGER_REF} AS steamos-manager
+
 FROM ${NETWORKMANAGER_REF} AS networkmanager
+
 FROM ${WPA_SUPPLICANT_REF} AS wpa_supplicant
+
 FROM ${SCX_SCHEDS_REF} AS scx-scheds
+
 FROM ${JUPITER_HW_SUPPORT_REF} AS jupiter-hw-support
+
 FROM ${MESA_ANDROID_REF} AS mesa-android
+
 FROM ${LEPTON_REF} AS lepton
+
 FROM ${MESA_X86_REF} AS mesa-x86
+
 FROM ${EXTEST_REF} AS extest
+
+FROM ${QCOM_VA_DRIVER_REF} AS qcom-va-driver
+
 FROM ${ARMADA_AURORA_REF} AS armada-aurora
+
 FROM ${ARMADA_SPLASH_REF} AS armada-splash
+
 FROM ${ARMADA_LOGOS_REF} AS armada-logos
+
 FROM ${OPENABL_UPDATER_REF} AS openabl-updater
+
 FROM ${ARMADA_RGB_REF} AS armada-rgb
+
 FROM ${ARMADA_SSC_REF} AS armada-ssc
+
 FROM ${DTBLOADER_REF} AS dtbloader
+
 FROM ${UMTP_RESPONDER_REF} AS umtp-responder
 
 FROM docker.io/library/node:22-slim AS decky-build
@@ -79,11 +113,18 @@ COPY decky/armada-control/package.json decky/armada-control/package-lock.json ./
 RUN npm ci
 COPY decky/armada-control/ ./
 RUN npm test && npm run build
+# The shared app library; each plugin's build copies its src into src/armada-apps.
+COPY decky/shared/ /build/shared/
 WORKDIR /build/armada-store
 COPY decky/armada-store/package.json decky/armada-store/package-lock.json ./
 RUN npm ci
 COPY decky/armada-store/ ./
-RUN npm run build
+RUN npm test && npm run build
+WORKDIR /build/armada-emulation
+COPY decky/armada-emulation/package.json decky/armada-emulation/package-lock.json ./
+RUN npm ci
+COPY decky/armada-emulation/ ./
+RUN npm test && npm run build
 
 FROM scratch AS ctx
 COPY build_files /build_files/
@@ -120,6 +161,7 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=bind,from=lepton,source=/rpms,target=/packages/lepton \
     --mount=type=bind,from=mesa-x86,source=/,target=/packages/mesa-x86 \
     --mount=type=bind,from=extest,source=/,target=/packages/extest \
+    --mount=type=bind,from=qcom-va-driver,source=/rpms,target=/packages/qcom-va-driver \
     --mount=type=bind,from=armada-splash,source=/rpms,target=/packages/armada-splash \
     --mount=type=bind,from=armada-logos,source=/rpms,target=/packages/armada-logos \
     --mount=type=bind,from=armada-rgb,source=/rpms,target=/packages/armada-rgb \
@@ -129,6 +171,7 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=bind,from=umtp-responder,source=/rpms,target=/packages/umtp-responder \
     --mount=type=bind,from=decky-build,source=/build/armada-control/dist,target=/packages/decky-dist \
     --mount=type=bind,from=decky-build,source=/build/armada-store/dist,target=/packages/decky-store-dist \
+    --mount=type=bind,from=decky-build,source=/build/armada-emulation/dist,target=/packages/decky-emulation-dist \
     --mount=type=bind,from=armada-aurora,source=/rpms,target=/packages/armada-aurora \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \

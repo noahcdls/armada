@@ -16,26 +16,18 @@ Fixes: 74e79da9fd46 ("soundwire: qcom: add runtime pm support")
 Signed-off-by: Oleg Keri <okerixx@gmail.com>
 Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
-v2: disable_irq() instead of synchronize_irq(), which left a window for
-CLK_STOP_FINISHED; about one boot in four still hit it.
-
- drivers/soundwire/qcom.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-index 6e0c5fb10efa..147e55b7a600 100644
 --- a/drivers/soundwire/qcom.c
 +++ b/drivers/soundwire/qcom.c
-@@ -1801,6 +1801,7 @@ static int __maybe_unused swrm_runtime_resume(struct device *dev)
- 	}
+@@ -1858,6 +1858,7 @@
  
+ 	ctrl->enum_restarts = 0;
  	clk_prepare_enable(ctrl->hclk);
 +	enable_irq(ctrl->irq);
  
  	if (ctrl->clock_stop_not_supported) {
  		reinit_completion(&ctrl->enumeration);
-@@ -1887,6 +1888,7 @@ static int __maybe_unused swrm_runtime_suspend(struct device *dev)
- 		}
+@@ -1945,6 +1946,7 @@
+ 			swrm_wait_for_clock_stop(ctrl);
  	}
  
 +	disable_irq(ctrl->irq);
