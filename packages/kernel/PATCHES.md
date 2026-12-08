@@ -388,30 +388,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/0537-usb-xhci-pci-renesas-let-the-controller-power-off-in-suspend.patch`
   source: armada
   upstream: local
-- `patches/0539-scsi-ufs-core-fix-a-deadlock-between-clock-scaling-and-device-commands.patch`
-  source: https://git.kernel.org/torvalds/c/2327df6d2a290af62a6da21b2ad301848bb86002
-  upstream: https://git.kernel.org/torvalds/c/2327df6d2a290af62a6da21b2ad301848bb86002
-- `patches/0539a-scsi-ufs-core-restore-jiffies-conversion-of-device-management-timeouts.patch`
-  source: https://git.kernel.org/torvalds/c/ebf5cab0dd223a36a09742a91be4fea97e46c816
-  upstream: https://git.kernel.org/torvalds/c/ebf5cab0dd223a36a09742a91be4fea97e46c816
-- `patches/0539b-scsi-ufs-core-remove-an-always-false-WARN_ONCE.patch`
-  source: https://git.kernel.org/torvalds/c/cd37a69c367b6a5f685db0ac7d01f08545081a30
-  upstream: https://git.kernel.org/torvalds/c/cd37a69c367b6a5f685db0ac7d01f08545081a30
-- `patches/0539c-scsi-ufs-core-add-a-helper-for-clearing-outstanding_reqs.patch`
-  source: https://git.kernel.org/torvalds/c/22d14117ec1845a81acb3a5c4be325f7e8332f70
-  upstream: https://git.kernel.org/torvalds/c/22d14117ec1845a81acb3a5c4be325f7e8332f70
-- `patches/0539d-scsi-ufs-core-fix-double-completion-in-ufshcd_clear_lu_cmds.patch`
-  source: https://git.kernel.org/torvalds/c/6b9c1f49971e4dfe8b8916f0527d30e97c15f234
-  upstream: https://git.kernel.org/torvalds/c/6b9c1f49971e4dfe8b8916f0527d30e97c15f234
-- `patches/0539e-scsi-ufs-core-fix-double-release-in-ufshcd_eh_timed_out.patch`
-  source: https://git.kernel.org/torvalds/c/3a7e551ae4bcc53f271fc15ab8e930598e28dad8
-  upstream: https://git.kernel.org/torvalds/c/3a7e551ae4bcc53f271fc15ab8e930598e28dad8
-- `patches/0539f-scsi-ufs-core-remove-completed-without-interrupt-path-in-ufshcd_abort.patch`
-  source: https://git.kernel.org/torvalds/c/7cfdfdd6557906fd09cf0a9a564a07012e7fb0c1
-  upstream: https://git.kernel.org/torvalds/c/7cfdfdd6557906fd09cf0a9a564a07012e7fb0c1
-- `patches/0539g-scsi-ufs-core-do-not-release-a-reserved-request-in-ufshcd_abort.patch`
-  source: https://git.kernel.org/torvalds/c/eb2c4847a1cb2f426cfc702364df7a38ebbf730b
-  upstream: https://git.kernel.org/torvalds/c/eb2c4847a1cb2f426cfc702364df7a38ebbf730b
 - `patches/0566-clk-qcom-gcc-sm8550-let-the-pcie-gdscs-collapse-in-suspend.patch`
   source: armada
   upstream: local
@@ -455,9 +431,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   source: armada
   upstream: local
   notes: Test knob. icc_bcm_voter.sleep_keepalive_bcms (default empty) keeps a one-unit sleep vote on the listed BCMs, to find the minimal suspend floor. `SN4` restores the old SM8750 sleep keepalive at runtime if an s2idle wake hang ever needs ruling out.
-- `patches/0514-PCI-qcom-honor-iommu-map-cell-count.patch`
-  source: https://lkml.iu.edu/2609.0/16096.html
-  upstream: https://lore.kernel.org/r/20260907143349.317495-1-mani@kernel.org
 - `patches/0514a-of-property-honor-iommu-cells-in-iommu-map-devlinks.patch`
   source: armada
   upstream: local
@@ -490,9 +463,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/1031-media-iris-stop-AV1-tier-overwriting-HEVC-tier.patch`
   source: armada
   upstream: local
-- `patches/v9_20260801_sachin_garg_media_iris_cache_work_mode_in_iris_set_stage.patch`
-  source: https://lore.kernel.org/r/20260801-iris_multi_slice-v9-1-bddf1449c280@oss.qualcomm.com
-  upstream: https://lore.kernel.org/r/20260801-iris_multi_slice-v9-1-bddf1449c280@oss.qualcomm.com
 - `patches/1032-media-iris-count-CABAC-cost-in-the-decoder-VSP-clock.patch`
   source: armada
   upstream: local
@@ -687,9 +657,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/0745-arm64-dts-qcom-sm8750-Add-GPU-cooling.patch`
   source: https://git.kernel.org/next/linux-next/c/c4dc1775c7723e9ed1ff74b649fe72d8aa741eb1
   upstream: https://patch.msgid.link/20260809-pakala-gpu-v1-4-207ad1fac1c7@oss.qualcomm.com
-- `patches/0746-dt-bindings-clock-qcom-sm8750-gcc-Add-CX-power-domai.patch`
-  source: https://git.kernel.org/next/linux-next/c/f9c74b6ed57922b1fdb1ed6835665e06b5ba01a5
-  upstream: https://patch.msgid.link/20260924-qcom-tie-cx-to-gcc-v5-9-38732033e5b5@oss.qualcomm.com
 - `patches/0747-clk-qcom-gcc-sm8750-Tie-the-CX-power-domain-to-contr.patch`
   source: https://git.kernel.org/next/linux-next/c/ff2531978f12b4727d79fd759f8c4b2ea2c63cf8
   upstream: https://patch.msgid.link/20260924-qcom-tie-cx-to-gcc-v5-26-38732033e5b5@oss.qualcomm.com
@@ -720,9 +687,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/0749-drm-msm-a8xx-Add-support-for-Adreno-830-GPU.patch`
   source: https://git.kernel.org/next/linux-next/c/2c94d177a927a25d3eb111fe83694b5f84239069
   upstream: https://patch.msgid.link/20260809-pakala-gpu-v1-1-207ad1fac1c7@oss.qualcomm.com
-- `patches/0750-drm-msm-a8xx-report-the-GMEM-size-of-the-active-slic.patch`
-  source: https://git.kernel.org/next/linux-next/c/efbda69d92e6a4822c5f2d09910f547872a9498d
-  upstream: https://patch.msgid.link/20260930183840.1171-1-theflyingrahul@gmail.com
 - `patches/0049c-drm-msm-a8xx-accept-the-A830-chip-id-0x44050000.patch`
   source: armada
   upstream: local
@@ -1041,26 +1005,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   source: https://git.kernel.org/next/linux-next/c/65705b18162bbf0771adf742ee528521957fb496
   upstream: n/a
   notes: Second half of the OSI init fix.
-- `patches/0575-thermal-drivers-qcom-spmi-temp-alarm-Fix-temp_map-in.patch`
-  source: https://git.kernel.org/next/linux-next/c/1419c8256fba229625ec7dbd465d39b6b90dab2c
-  upstream: https://patch.msgid.link/20260928132823.1426513-1-djakov@kernel.org
-  notes: Out-of-bounds read of the trip table; wrong PMIC temp-alarm thresholds whenever the threshold index is non-zero (PM8550/PMIH0108 on the Odin 3).
-- `patches/0576-wifi-ath12k-fix-out-of-bounds-access-on-TX-stats-arr.patch`
-  source: https://git.kernel.org/next/linux-next/c/c8f83d3389d1d1b318ac3bd2ae3d60c2862c90b4
-  upstream: https://patch.msgid.link/20260819053247.1420393-2-pardeep.kaur@oss.qualcomm.com
-  notes: Unchecked hardware indices on the TX completion path could write past the stats arrays.
-- `patches/0577-wifi-ath12k-Reserve-space-for-a-string-terminator.patch`
-  source: https://git.kernel.org/next/linux-next/c/13b15eabe2c541b80406166964cdc8ccb5e9c32a
-  upstream: https://patch.msgid.link/20261003095913.575108-1-yaojiale02@163.com
-  notes: ath12k string buffer missing room for the NUL.
-- `patches/0578-wifi-ath12k-Free-allocated-CE-IRQs-on-request_irq-fa.patch`
-  source: https://git.kernel.org/next/linux-next/c/12ca935af2e68447e9218a615ebbb5ff7faf1554
-  upstream: https://patch.msgid.link/20260819110215.2485514-2-aaradhana.sahu@oss.qualcomm.com
-  notes: Error-path cleanup for CE IRQ registration.
-- `patches/0579-drm-msm-dpu-compute-the-CRTC-bandwidth-from-the-stat.patch`
-  source: https://git.kernel.org/next/linux-next/c/480ba24aa34031c898d0a711405664cd947bbee4
-  upstream: https://patch.msgid.link/20261002130656.50577-1-26rote@gmail.com
-  notes: After DPMS off/on or s2idle the MDP average bandwidth vote stayed 0 until a plane changed.
 - `patches/0555-soc-qcom-aoss-add-a-raw-qmp-send-debugfs-file.patch`
   source: armada
   upstream: local
@@ -1077,70 +1021,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   source: armada
   upstream: local
   notes: The display RSC/CESTA keeps reporting the display active (DISPLAY requestor busy, no AOSS deep sleep) until its CRM software client releases its pass-through votes with the MDSS GDSC under hardware control; then the sequencer collapses the GDSC itself ("mode2"). Replays the downstream display-off handoff at system suspend (after the MDSS, MMCX held) and wakes the sequencer again on resume before msm. Bound by an `armada,sm8750-disp-cesta` node (Odin 3 DTS). With 0561, the Odin 3 reaches AOSS deep sleep for all of s2idle. Writing pass-through votes with the display running stalls the CRM and hangs the next CX collapse, so they are only written with the display suspended.
-- `patches/0700-wifi-mac80211-fix-unauthorised-port-check-for-encap-.patch`
-  source: https://git.kernel.org/next/linux-next/c/d59b9bf7df49367e01b06e82dd0f6e7ad3be493c
-  upstream: https://patch.msgid.link/20260802105818.dd5da579813d.I51ed0121154bb652bebc97bb0597b1fae9ac978f@changeid
-- `patches/0701-wifi-mac80211-fix-key-selection-for-encap-offload-fr.patch`
-  source: https://git.kernel.org/next/linux-next/c/0e80db08668b560b3522849cb705623148bcd4b5
-  upstream: https://patch.msgid.link/20260802105818.0feb7ad61047.Ia506ca211176a3c466bc60e4cc3e506df34a4a67@changeid
-- `patches/0702-wifi-mac80211-don-t-send-encap-offload-frames-unencr.patch`
-  source: https://git.kernel.org/next/linux-next/c/a48daf145fed445d41ef422573411500785415c8
-  upstream: https://patch.msgid.link/20260802085818.1336616-7-johannes@sipsolutions.net
-  notes: ath12k uses 802.11 encapsulation offload; without this, mac80211 can send data frames unencrypted to a station that requires encryption.
-- `patches/0703-wifi-mac80211-drop-encap-offload-frames-with-a-taint.patch`
-  source: https://git.kernel.org/next/linux-next/c/c8ddbe1e8c43f6d008591c50f8be8de39cdce267
-  upstream: https://patch.msgid.link/20260802105818.870b6ef31374.Ib87175b55b9fd94c16ba6d9cd816b7a09248df87@changeid
-- `patches/0704-mac80211-tx-Use-info-flags-in-ieee80211_tx_h_select_.patch`
-  source: https://git.kernel.org/next/linux-next/c/5f2530a4df8e0573e54cc0f4175c06ecb810a4dd
-  upstream: https://patch.msgid.link/20260908094341.12196-1-spasswolf@web.de
-- `patches/0705-wifi-mac80211-don-t-reset-the-TXQ-scheduling-round-n.patch`
-  source: https://git.kernel.org/next/linux-next/c/8ea81827d3537db7cfcc82c008f052bb1bbe7567
-  upstream: https://patch.msgid.link/20260908144155.756569-1-julius@bairaktaris.de
-- `patches/0708-wifi-ath12k-fix-truncated-TX-buffer-DMA-address-in-M.patch`
-  source: https://git.kernel.org/next/linux-next/c/979ecb88ed3528e08dd7f87b90b029374226ca84
-  upstream: https://patch.msgid.link/20260818-ath12k-truncated-tx-dma-addr-v1-1-ead978969371@oss.qualcomm.com
-  notes: TX buffers mapped above 4 GB were handed to the firmware with the high address bits cleared.
-- `patches/0709-wifi-ath12k-fix-stale-skb-pointers-after-aligned-TX-.patch`
-  source: https://git.kernel.org/next/linux-next/c/6c40719489c8d799798989b15bc07b0700c132f8
-  upstream: https://patch.msgid.link/20260818-ath12k-uaf-for-aligned-tx-v1-1-d6ae195b15e7@oss.qualcomm.com
-- `patches/0710-wifi-ath12k-fix-DMA-unwind-for-ext-MSDU-descriptor-r.patch`
-  source: https://git.kernel.org/next/linux-next/c/4de5a8a0edddc453f1a4c93b6d9f09013a23b72e
-  upstream: https://patch.msgid.link/20260813-ext-msdu-fix-v1-1-c5e80ccd061a@oss.qualcomm.com
-- `patches/0711-wifi-ath12k-signal-regd-update-completion-when-reg-e.patch`
-  source: https://git.kernel.org/next/linux-next/c/f2576dc0f894ef33045ba7ed057ec417988bba8a
-  upstream: https://patch.msgid.link/20260729-ath12k-regd-wait-timeout-v1-1-504aa6e7e93c@oss.qualcomm.com
-- `patches/0712-soc-qcom-pmic_glink-Avoid-losing-early-rpmsg-probe.patch`
-  source: https://git.kernel.org/next/linux-next/c/1517efff0e9d21cc4c9cc7ffa1fcc30225e6b069
-  upstream: https://patch.msgid.link/20260720-topic-pmic_glink_defer-v1-1-94c0f233f2f7@oss.qualcomm.com
-  notes: If the rpmsg device appears before pmic_glink has probed, USB-C and battery reporting were lost for that boot.
-- `patches/0713-soc-qcom-pmic_glink-Fix-device-access-from-worker-du.patch`
-  source: https://git.kernel.org/next/linux-next/c/7d0767c5cd878707fd6711023731549c83563840
-  upstream: https://lore.kernel.org/r/20260819-b4-soc-qcom-pmic-glink-fix-device-access-on-worker-while-suspended-v3-1-169b00e0d9d4@oss.qualcomm.com
-- `patches/0714-drm-msm-Fix-vm_bo-use-after-free-in-with_vm_locks.patch`
-  source: https://git.kernel.org/next/linux-next/c/81878aa1a2f551f51a3d3aef2a9509503ec34d8b
-  upstream: https://lore.kernel.org/r/20260916175548.2089821-1-vulab@iscas.ac.cn
-- `patches/0716-clk-qcom-rcg2-Initialize-shared-floor-clock-state.patch`
-  source: https://git.kernel.org/next/linux-next/c/b9a14395e6edfeb3ce241f19f84991106efcd3b3
-  upstream: https://patch.msgid.link/20260917-topic-qc_clk_fixes-v1-1-5531cb00514b@oss.qualcomm.com
-- `patches/0717-clk-qcom-rcg2-Clear-force-enable-after-rate-failure.patch`
-  source: https://git.kernel.org/next/linux-next/c/ae881bdb1b1d081ea3febcc16fe6ee16d3a2a0d1
-  upstream: https://patch.msgid.link/20260917-topic-qc_clk_fixes-v1-3-5531cb00514b@oss.qualcomm.com
-- `patches/0718-clk-qcom-rcg2-Propagate-force-enable-status-errors.patch`
-  source: https://git.kernel.org/next/linux-next/c/396e900a120db686c3fe375df3b9fb6a62f173a6
-  upstream: https://patch.msgid.link/20260917-topic-qc_clk_fixes-v1-2-5531cb00514b@oss.qualcomm.com
-- `patches/0719-firmware-qcom_scm-handle-empty-PAS-resource-table.patch`
-  source: https://git.kernel.org/next/linux-next/c/abb698e1a973869a3f82a604d5ef7c6066f60725
-  upstream: https://patch.msgid.link/20260921195636.1925869-2-mukesh.ojha@oss.qualcomm.com
-- `patches/0722-drm-msm-a6xx-Honor-perfmode_bw-threshold-on-A8x.patch`
-  source: https://git.kernel.org/next/linux-next/c/db6a2e4a7ebd4378d03a97f4bef22f8c157240ad
-  upstream: https://lore.kernel.org/r/20260923-hawi-gpu-v1-1-0c3c79a1a470@oss.qualcomm.com
-  notes: Without it the A8xx GMU votes DDR performance mode (ACV) for every GPU bandwidth level and ignores the Adreno 830 perfmode_bw threshold in 0049.
-- `patches/0723-drm-msm-a6xx-Fix-RPMH-dependency-votes.patch`
-  source: https://git.kernel.org/next/linux-next/c/eab0aff8965ee17cf972a37eb6456032c45b7acd
-  upstream: https://lore.kernel.org/r/20260923-hawi-gpu-v1-3-0c3c79a1a470@oss.qualcomm.com
-- `patches/0724-drm-msm-a6xx-Fix-secondary-rail-vote-in-ARC-votes.patch`
-  source: https://git.kernel.org/next/linux-next/c/128a0edde50780ed9eb93ab5d2e18ca24c1f1c43
-  upstream: https://lore.kernel.org/r/20260923-hawi-gpu-v1-2-0c3c79a1a470@oss.qualcomm.com
 - `patches/0726-phy-qualcomm-phy-qcom-eusb2-repeater-Fix-SMB-Power-l.patch`
   source: https://lore.kernel.org/r/20260917-smb-repeater-power-leakage-v1-1-6d7311c3c03e@oss.qualcomm.com
   upstream: https://lore.kernel.org/r/20260917-smb-repeater-power-leakage-v1-1-6d7311c3c03e@oss.qualcomm.com
@@ -1149,10 +1029,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   source: https://lore.kernel.org/r/20261006-dsi-ahb-clk-suspend-fix-v1-1-67da848e1b0a@oss.qualcomm.com
   upstream: https://lore.kernel.org/r/20261006-dsi-ahb-clk-suspend-fix-v1-1-67da848e1b0a@oss.qualcomm.com
   notes: Posted, not yet merged. Releases disp_cc_mdss_ahb_clk (and its XO vote) in s2idle; replaces the earlier runtime-PM attempt, which caused display problems around suspend.
-- `patches/0730-soundwire-qcom-disable-the-interrupt-before-gating-the-clock.patch`
-  source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261009082639.22662-1-okerixx@gmail.com/
-  upstream: https://lore.kernel.org/r/20261009082639.22662-1-okerixx@gmail.com
-  notes: Posted, not yet merged. 0564 force-suspends the SoundWire controllers on every system sleep, which runs the clock-gating path this fixes once per suspend. Context refreshed for 0090 and 0091, which apply first: the interrupt is disabled after 0090 waits for the link to stop, just before the clock is gated, and re-enabled right after the clock comes back.
 - `patches/0731-Bluetooth-hci_qca-reset-the-in-band-sleep-state-on-power-off.patch`
   source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261014180201.57109-1-birk.skyum@pm.me/
   upstream: https://lore.kernel.org/r/20261014180201.57109-1-birk.skyum@pm.me
@@ -1174,21 +1050,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   source: armada
   upstream: local
   notes: Uses single-channel associated scans with TX draining and home-channel rest. Tested on KONKR Pocket FIT Elite.
-- `patches/0751-ASoC-codecs-lpass-wsa-macro-use-v2.5-Compander1-addr.patch`
-  source: https://git.kernel.org/next/linux-next/c/233d36a96009682208cc4ca1139b9e5641a8bf09
-  upstream: https://patch.msgid.link/20260908082806.648797-2-srinivas.kandagatla@oss.qualcomm.com
-- `patches/0752-drm-msm-dpu-disable-the-slave-encoder-before-the-mas.patch`
-  source: https://git.kernel.org/next/linux-next/c/32d04280ddebb6eb964990931b0f1001f63b35e7
-  upstream: https://lore.kernel.org/r/20261002130712.50612-1-26rote@gmail.com
-- `patches/0753-drm-msm-dpu-round-up-the-compressed-INTF-width.patch`
-  source: https://git.kernel.org/next/linux-next/c/6b93e8b453fa27a1b6a1d472f3ff8663e6811fae
-  upstream: https://lore.kernel.org/r/20261004102758.84436-1-26rote@gmail.com
-- `patches/0754-PCI-pwrctrl-Power-off-child-devices-on-power-on-fail.patch`
-  source: https://git.kernel.org/next/linux-next/c/e95b940b2114e03d1763a022bfda75d8a15702d8
-  upstream: https://patch.msgid.link/20260909-pwrtctl-power-on-rallback-v1-1-412ef996ba27@oss.qualcomm.com
-- `patches/0755-PCI-qcom-Ignore-ENODEV-after-Root-Port-reset.patch`
-  source: https://git.kernel.org/next/linux-next/c/78f27ea27d9870806f51b6f44db7ef6df62f7891
-  upstream: https://patch.msgid.link/20260916-topic-pcie_portrec_enodev-v1-1-5dc7bde39552@oss.qualcomm.com
 - `patches/0756-PCI-qcom-Block-accesses-to-downstream-devices-on-lin.patch`
   source: https://git.kernel.org/next/linux-next/c/967a73293ae5f57af68e815942078e110c1f6d08
   upstream: https://patch.msgid.link/20260819-ecam_blocker-v2-1-e7a8fdc1c5cb@oss.qualcomm.com
@@ -1198,59 +1059,9 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/0758-usb-typec-ucsi-allow-retries-of-ucsi_resume_work.patch`
   source: https://git.kernel.org/next/linux-next/c/a2463e239443d7a132624700153f0cb1fab13b2c
   upstream: https://patch.msgid.link/20260904234124.2336922-1-jthies@google.com
-- `patches/0759-media-iris-Fix-power-off-ordering-to-disable-power-d.patch`
-  source: https://git.kernel.org/next/linux-next/c/9cfae7726a9a9f526e8905dbddde355be2674e3d
-  upstream: unknown
-- `patches/0760-media-iris-reject-open-when-the-session-limit-is-rea.patch`
-  source: https://git.kernel.org/next/linux-next/c/397ebadcbc219f6c20d11c0378d8cb7695d015c2
-  upstream: unknown
-- `patches/0761-media-iris-reference-count-video-instances.patch`
-  source: https://git.kernel.org/next/linux-next/c/af5f7df6c8b33bed714ec0aea15a0a2f48900c0a
-  upstream: unknown
-  notes: Include context refreshed for 1087's workqueue header; the fix itself is unchanged.
-- `patches/0762-media-iris-reset-AHB-bridge-before-enabling-HW-mode.patch`
-  source: https://git.kernel.org/next/linux-next/c/cc330f5589965bcf99307ee9c66deb8a0a53e0ee
-  upstream: unknown
-- `patches/0763-media-iris-avoid-bit-depth-validation-for-capture-fo.patch`
-  source: https://git.kernel.org/next/linux-next/c/40e9c3b3e35c6d65a3a0d3b1483716ad48b046bd
-  upstream: unknown
-- `patches/0764-media-iris-Fix-iova-allocation-from-restrict-region.patch`
-  source: https://git.kernel.org/next/linux-next/c/200473c198b201c308dfb916fb3233074d9407fa
-  upstream: unknown
-- `patches/0765-clk-qcom-alpha-pll-Check-Lucid-Ole-PLL-status-before.patch`
-  source: https://git.kernel.org/next/linux-next/c/eb34e2804ce4ea56efb741e23d598469274a2f94
-  upstream: https://lore.kernel.org/r/20260713-sm8450-qol-dispcc-v3-3-56fd05822270@proton.me
-- `patches/0766-wifi-ath12k-avoid-IDR-mutation-during-vif-mgmt-TX-cl.patch`
-  source: https://git.kernel.org/next/linux-next/c/4aa45334eb23d40bf31c43405daea9b73469f2a6
-  upstream: https://patch.msgid.link/20261003092104.520135-6-yaojiale02@163.com
-- `patches/0767-wifi-ath12k-avoid-IDR-mutation-during-pending-mgmt-T.patch`
-  source: https://git.kernel.org/next/linux-next/c/94c7b50351fd30e1dfe1b4051197a1445d8547e1
-  upstream: https://patch.msgid.link/20261003092104.520135-5-yaojiale02@163.com
-- `patches/0768-wifi-ath12k-validate-MAC-PHY-capability-count-before.patch`
-  source: https://git.kernel.org/next/linux-next/c/86f2537877d6029487811bc3e0cd9e086a196000
-  upstream: https://patch.msgid.link/20261003101944.596546-1-yaojiale02@163.com
 - `patches/0769-wifi-ath12k-clear-dangling-channel-pointers-on-error.patch`
   source: https://git.kernel.org/next/linux-next/c/507478f6f93864978a399173d4f54c8a987c8235
   upstream: https://patch.msgid.link/20260811020523.387433-1-gonglinkai@kylinos.cn
-- `patches/0770-wifi-ath12k-Free-allocated-external-IRQs-on-request_.patch`
-  source: https://git.kernel.org/next/linux-next/c/9a78703ec4a895bd2e99bf43bd18d76683126c19
-  upstream: https://patch.msgid.link/20260819110215.2485514-3-aaradhana.sahu@oss.qualcomm.com
-- `patches/0771-firmware-qcom_scm-align-PAS-resource-table-retry.patch`
-  source: https://git.kernel.org/next/linux-next/c/57e43df2e426ac5561ee3832d425e1071772e963
-  upstream: https://patch.msgid.link/20260921195636.1925869-3-mukesh.ojha@oss.qualcomm.com
-  notes: Follow-up to 0719.
-- `patches/0772-media-iris-cancel-sys-error-work-on-driver-removal.patch`
-  source: https://git.kernel.org/next/linux-next/c/4524809316482b64ff092afb7e7b0525ce137c75
-  upstream: unknown
-- `patches/0773-media-iris-fail-firmware-boot-on-invalid-uc_region.patch`
-  source: https://git.kernel.org/next/linux-next/c/f301102c17f22f4a140bd9a50281473e6b782f0c
-  upstream: unknown
-- `patches/0774-media-iris-take-core-lock-when-scanning-the-instance.patch`
-  source: https://git.kernel.org/next/linux-next/c/428e6f95e685a06a73868aee95dd94dca7b3a027
-  upstream: unknown
-- `patches/0775-media-iris-guard-against-a-NULL-hfi_sys_ops-in-the-i.patch`
-  source: https://git.kernel.org/next/linux-next/c/95f9e9fc9336ca4e8fb4ff0a76ddbde2f60bdb09
-  upstream: unknown
 - `patches/0776-wifi-ath12k-use-per-device-max-QMI-chunk-size.patch`
   source: https://git.kernel.org/next/linux-next/c/4e286c780d75831a169b0489afd015214838affd
   upstream: https://patch.msgid.link/20260730-ath12k-align-qmi-memory-v1-1-0fef98dda614@oss.qualcomm.com
@@ -1270,42 +1081,9 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/0781-drm-msm-a6xx-Clamp-MX-dependency-vote.patch`
   source: https://git.kernel.org/next/linux-next/c/86f80884fb7f4601a49444a3c36df894b218336e
   upstream: https://lore.kernel.org/r/20260923-hawi-gpu-v1-6-0c3c79a1a470@oss.qualcomm.com
-- `patches/0782-drm-msm-a6xx-fix-use-after-free-of-OPP-in-a6xx_pm_re.patch`
-  source: https://git.kernel.org/next/linux-next/c/8128ae7af6b4dc95e486c5c0a80839a069df578e
-  upstream: https://lore.kernel.org/r/20260929142103.81854-1-roman.demidov.nn@gmail.com
-  notes: On the GPU resume path, which runs on every wake.
-- `patches/0783-drm-msm-a6xx-check-pm_runtime_resume_and_get-during-.patch`
-  source: https://git.kernel.org/next/linux-next/c/e2f57c576f14f96449cfee840860cb9707501d23
-  upstream: https://lore.kernel.org/r/20260929142103.81854-2-roman.demidov.nn@gmail.com
-- `patches/0784-power-supply-qcom_battmgr-report-the-USB-type-from-U.patch`
-  source: https://git.kernel.org/next/linux-next/c/a49f86cd1333c6e12fd37bc0b3234ace10072553
-  upstream: https://patch.msgid.link/20261012130053.442-1-26rote@gmail.com
-- `patches/0785-power-supply-qcom_battmgr-Notify-charger-supplies-of.patch`
-  source: https://git.kernel.org/next/linux-next/c/87fd20da8ca8bacdaa9bff5860167f208077dc51
-  upstream: https://patch.msgid.link/20261013-upstream-battmgr-charger-online-v1-1-731973e133a0@gmail.com
-- `patches/0786-power-supply-qcom_battmgr-report-full-batteries.patch`
-  source: https://git.kernel.org/next/linux-next/c/6c8098e04ee4d233399e40e7311715844910f8f8
-  upstream: https://patch.msgid.link/20261008-battmgr-full-v1-1-4f5485a9c421@oss.qualcomm.com
 - `patches/0787-serial-qcom-geni-power-the-console-back-up-on-system.patch`
   source: https://git.kernel.org/next/linux-next/c/e95442c31ae65b57ddffdfa609531c549055f308
   upstream: https://patch.msgid.link/20260918-qcom-geni-pm-v1-1-cb587e215607@ixit.cz
-- `patches/0788-soc-qcom-geni-se-Fix-endian-conversion-for-serial_pr.patch`
-  source: https://git.kernel.org/next/linux-next/c/34da43344c042bf276abace745d7cf6af27699df
-  upstream: https://lore.kernel.org/r/20260821-fix-write-to-read-only-firmware-buffer-v3-1-43e6a3abd651@oss.qualcomm.com
-  notes: 0788-0791 are the SE firmware-parsing fixes 0792 is based on.
-- `patches/0789-soc-qcom-geni-se-Widen-fw_size-to-u32-to-prevent-wra.patch`
-  source: https://git.kernel.org/next/linux-next/c/570b3d23794bff9ba8dd99dbd5293dc158a7dbce
-  upstream: https://lore.kernel.org/r/20260821-fix-write-to-read-only-firmware-buffer-v3-2-43e6a3abd651@oss.qualcomm.com
-- `patches/0790-soc-qcom-geni-se-Fix-fw_end-computed-before-round-up.patch`
-  source: https://git.kernel.org/next/linux-next/c/091269da39eb0a52cca2549e9ba522ab7b841ff2
-  upstream: https://lore.kernel.org/r/20260821-fix-write-to-read-only-firmware-buffer-v3-3-43e6a3abd651@oss.qualcomm.com
-- `patches/0791-soc-qcom-geni-se-Fix-write-to-read-only-firmware-buf.patch`
-  source: https://git.kernel.org/next/linux-next/c/f38399670d0701ede4f8da397807aa64d7dc98be
-  upstream: https://lore.kernel.org/r/20260821-fix-write-to-read-only-firmware-buffer-v3-4-43e6a3abd651@oss.qualcomm.com
-- `patches/0792-soc-qcom-geni-se-provide-PROG_RAM_DEPTH-for-I2C-HUB-.patch`
-  source: https://git.kernel.org/next/linux-next/c/803f9950a6c6e0b37ed7f24925feed823703467e
-  upstream: https://patch.msgid.link/20260923-topic-sm8x50-i2c-hub-fw-ram-v3-1-44287b4e814b@linaro.org
-  notes: The Odin 3's HTR3212 LED controllers sit on I2C hub serial engines.
 - `patches/0793-usb-dwc3-qcom-Defer-VBUS-override-update-during-syst.patch`
   source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261018143126.3978-1-tvlad744@gmail.com/
   upstream: https://lore.kernel.org/r/20261018143126.3978-1-tvlad744@gmail.com
@@ -1350,42 +1128,10 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   source: https://github.com/qualcomm-linux/kernel/commit/9ce0019b303715c1b8b5e37fcca18660da7f1325
   upstream: https://lore.kernel.org/r/20250908015025.1301398-1-miaoqing.pan@oss.qualcomm.com
   notes: Posted, not yet merged; carried in qcom-next. ath12k disables power save when it creates a station vdev and only re-enables it on BSS_CHANGED_PS, which it handled in the link callback while mac80211 reports it through vif_cfg_changed. Without this, the WCN7860 on the Odin 3 stays out of power save for the whole connection.
-- `patches/0803-PCI-pwrctrl-Only-destroy-devices-created-by-pwrctrl-.patch`
-  source: https://git.kernel.org/torvalds/c/7bf2ebcb7ca1e8814d3d0e35214a8e4b2193a619
-  upstream: https://git.kernel.org/torvalds/c/7bf2ebcb7ca1e8814d3d0e35214a8e4b2193a619
-- `patches/0804-PCI-pwrctrl-generic-Fix-leaking-array-from-of_regula.patch`
-  source: https://git.kernel.org/torvalds/c/ee450e3a2d334c7e6383d8a55ad2d53b3822bacc
-  upstream: https://git.kernel.org/torvalds/c/ee450e3a2d334c7e6383d8a55ad2d53b3822bacc
-- `patches/0805-PCI-qcom-Only-check-bridge-nodes-for-PERST-GPIOs.patch`
-  source: https://git.kernel.org/torvalds/c/1b3b0bc2b3672e928e06997444528f8797579eb2
-  upstream: https://git.kernel.org/torvalds/c/1b3b0bc2b3672e928e06997444528f8797579eb2
-- `patches/0806-firmware-qcom-tzmem-Use-DO_ONCE_SLEEPABLE-in-qcom_tz.patch`
-  source: https://git.kernel.org/torvalds/c/60d4a6edea9ec617725db6dd1e66d96a13bc8d0a
-  upstream: https://git.kernel.org/torvalds/c/60d4a6edea9ec617725db6dd1e66d96a13bc8d0a
-- `patches/0807-ASoC-qcom-q6apm-dai-wrap-the-position-of-a-full-ring.patch`
-  source: https://git.kernel.org/next/linux-next/c/0ea3e0b196f9dcc17b40ac881a6efef06459975b
-  upstream: https://patch.msgid.link/20261014162703.10172-2-tvlad744@gmail.com
-- `patches/0808-ASoC-qcom-q6apm-reset-the-hw-pointer-with-the-fragme.patch`
-  source: https://git.kernel.org/next/linux-next/c/0337b8129cf676b8eb767b2a1f312955760a5460
-  upstream: https://patch.msgid.link/20261014162703.10172-3-tvlad744@gmail.com
-- `patches/0809-ASoC-qcom-q6asm-dai-wrap-the-position-of-a-full-ring.patch`
-  source: https://git.kernel.org/next/linux-next/c/222d04cf55bc5b4b63602454014619c78deda89a
-  upstream: https://patch.msgid.link/20261014162703.10172-4-tvlad744@gmail.com
-- `patches/0810-ASoC-qcom-q6apm-Guard-callbacks-until-probe-data-is-.patch`
-  source: https://github.com/qualcomm-linux/kernel/commit/77fb4931c771292302a16655f5f93d33ae5ef5e8
-  upstream: https://lore.kernel.org/r/20261022144130.2443667-2-mohit.sharma@oss.qualcomm.com
-  notes: Posted, not yet merged; carried in qcom-next.
 - `patches/0811-soc-qcom-apr-Publish-GPR-callback-before-client-prob.patch`
   source: https://github.com/qualcomm-linux/kernel/commit/4e0101dea22b76f128a939ea4f17c89565c5ebda
   upstream: https://lore.kernel.org/r/20261022144130.2443667-3-mohit.sharma@oss.qualcomm.com
   notes: Posted, not yet merged; carried in qcom-next.
-- `patches/0812-ASoC-codecs-wcd939x-read-the-SoundWire-port-switches.patch`
-  source: https://git.kernel.org/next/linux-next/c/e7860dc5d8d45f6a0e98bfe542c7b776c5ede2a4
-  upstream: https://patch.msgid.link/20261007123954.1709-1-26rote@gmail.com
-  notes: Rebased onto 0073, which remaps the HPH switches onto the HIFI_PCM port in HPH PCM mode: the channel mask is taken from the remapped channel.
-- `patches/0813-usb-typec-ucsi-Skip-CAM-query-when-partner-has-no-al.patch`
-  source: https://git.kernel.org/next/linux-next/c/7c590f0716ed3c9ae9809dbc6d488d76c19fdf52
-  upstream: https://patch.msgid.link/20260930234611.468765-2-cnfourt@gmail.com
 - `patches/0814-drm-msm-dp-wake-threaded-handler-for-HPD-IRQs.patch`
   source: https://github.com/qualcomm-linux/kernel/commit/b09ba7ef33e7d0726065118997ce7d4db62b999e
   upstream: https://lore.kernel.org/r/20260929-msm-dp-mst-v7-33-4b81473185e7@oss.qualcomm.com
@@ -1406,12 +1152,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   source: https://github.com/qualcomm-linux/kernel/commit/193c7df72d5b3c784c5f664c75a38eedd020b331
   upstream: https://lore.kernel.org/r/20260210024440.3422264-1-yingying.tang@oss.qualcomm.com
   notes: Posted, not yet merged; carried in qcom-next.
-- `patches/0819-wifi-ath11k-fix-sporadic-WLAN-initialization-failure.patch`
-  source: https://git.kernel.org/torvalds/c/32ec8488d75d122768b1977501bcb5ec799230c4
-  upstream: https://git.kernel.org/torvalds/c/32ec8488d75d122768b1977501bcb5ec799230c4
-- `patches/0820-wifi-ath11k-unregister-PM-notifier-on-QMI-init-failu.patch`
-  source: https://git.kernel.org/torvalds/c/1d8e73163ef933624341075f576e2f36ef9133f7
-  upstream: https://git.kernel.org/torvalds/c/1d8e73163ef933624341075f576e2f36ef9133f7
 
 - `patches/1303-serial-qcom-geni-allow-shorter-rx-dma-transfer.patch`
   source: armada
@@ -1690,127 +1430,21 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   source: armada
   upstream: local
   notes: Add configurable ADC references and share reset and supply sequencing between probe and resume; existing board defaults are retained.
-- `patches/0821-mailbox-qcom-ipcc-Remove-redundant-mbox_controller_u.patch`
-  source: https://git.kernel.org/torvalds/c/da988ac6afe152f802140ccaa0ad5e8f675b8814
-  upstream: unknown
-- `patches/0822-mailbox-qcom-ipcc-Guard-against-NULL-con_priv-in-sen.patch`
-  source: https://git.kernel.org/torvalds/c/7b3cc361b5942ac600f38e5dff7aed009be34964
-  upstream: unknown
-  notes: Include context refreshed for 0504's changes to the headers of qcom-ipcc.c; the fix itself is unchanged.
-- `patches/0823-mailbox-qcom-ipcc-remove-stray-disable_irq_wake-call.patch`
-  source: https://git.kernel.org/torvalds/c/134ef0278d4e48bcc325a7699250dfe861c11953
-  upstream: unknown
-- `patches/0824-arm64-dts-qcom-eliza-Connect-USB3-PHY-pipe-clock-to-.patch`
-  source: https://git.kernel.org/torvalds/c/1c34e5dd83217f8952c8d96f9851981999acc8b7
-  upstream: https://lore.kernel.org/r/20260826-dts-qcom-eliza-add-missing-usb-dp-phy-clk-to-gcc-v2-1-bf6746a849ba@oss.qualcomm.com
-- `patches/0825-soc-qcom-smem-fix-32-bit-overflow-in-DDR-frequency-c.patch`
-  source: https://git.kernel.org/torvalds/c/7bb5f186784074f2a91d83e191e305238be47103
-  upstream: https://lore.kernel.org/r/20260827-glymur_dramc-v1-1-eba358d504b8@oss.qualcomm.com
-- `patches/0826-soc-qcom-smem-Fix-byte-order-in-v3-14-frequency-pars.patch`
-  source: https://git.kernel.org/torvalds/c/9f3136c0c5bcb26d5c864f8a5658c1a6f449d351
-  upstream: https://lore.kernel.org/r/20260827020447.2642830-1-lilinmao@kylinos.cn
-- `patches/0827-soc-qcom-smem-Fix-signedness-bug-in-smem_dram_parse.patch`
-  source: https://git.kernel.org/torvalds/c/f3c95a76d2ee9c17034e9d96917b37d194dd9f91
-  upstream: https://lore.kernel.org/r/an1toQ-acGR0kOWj@stanley.mountain
-- `patches/0828-soc-qcom-apr-clean-up-failed-service-registrations.patch`
-  source: https://git.kernel.org/torvalds/c/bb5c846a74ca119679fdc3241888a3de179d02c2
-  upstream: https://lore.kernel.org/r/20260806060541.820-1-getshell@seu.edu.cn
-- `patches/0829-soc-qcom-pmic_pdcharger_ulog-prevent-work-requeue-du.patch`
-  source: https://git.kernel.org/torvalds/c/66894a1c51366cc2d5c498178105dfe3bcccc1e4
-  upstream: https://patch.msgid.link/20260912161210.1683266-1-lhfff@tju.edu.cn
-- `patches/0830-wifi-ath11k-Fix-possible-memory-leak-in-ath11k_dp_sr.patch`
-  source: https://git.kernel.org/torvalds/c/6132d70d0890c03546f6970893fd71938efb2a2f
-  upstream: https://patch.msgid.link/20260801114911.91483-1-nihaal@cse.iitm.ac.in
 - `patches/0831-wifi-ath11k-disable-interrupts-during-firmware-crash.patch`
   source: https://git.kernel.org/torvalds/c/f7a74e131d3f0de04335dbe278bfb82bdafcdb3e
   upstream: https://patch.msgid.link/20260726221908.104873-3-julius@bairaktaris.de
-- `patches/0832-wifi-ath11k-modify-null-check-logic-in-ath11k_ce_rx_.patch`
-  source: https://git.kernel.org/torvalds/c/52953d149ab4da0432d54b09f3c8add42b4d4a82
-  upstream: https://patch.msgid.link/20240909150824.28195-1-m.lobanov@rosalinux.ru
-- `patches/0833-wifi-ath11k-fix-locking-problem-in-ath11k_dp_rx_tid_.patch`
-  source: https://git.kernel.org/torvalds/c/c7555d47b1d051e0406474349deccf74b491ae01
-  upstream: https://patch.msgid.link/20260813-ath11k-locking-v2-1-f4113a0bd0f4@gmail.com
-- `patches/0834-wifi-ath11k-fix-reg_info_store-leak-in-ath11k_servic.patch`
-  source: https://git.kernel.org/torvalds/c/64828f091c7de5c1324427b140fb545f93ef073f
-  upstream: https://patch.msgid.link/20260817-reg_info_store-leak-v1-1-77025a99b074@oss.qualcomm.com
 - `patches/0835-wifi-ath11k-fix-unbalanced-IRQ-enable-disable-during.patch`
   source: https://git.kernel.org/torvalds/c/e56c9d429ba004d5416b03091fd7656187cdcaf1
   upstream: https://patch.msgid.link/20260928-ath11k-unbalanced-irq-enable-disable-v1-1-75166f534763@oss.qualcomm.com
-- `patches/0836-wifi-ath11k-avoid-IDR-mutation-during-pending-mgmt-T.patch`
-  source: https://git.kernel.org/torvalds/c/3e7f5d362b2b3a21b3adb4b860aad14b69a896ad
-  upstream: https://patch.msgid.link/20261003092104.520135-3-yaojiale02@163.com
-- `patches/0837-wifi-ath11k-avoid-IDR-mutation-during-vif-mgmt-TX-cl.patch`
-  source: https://git.kernel.org/torvalds/c/dc29226dada34a6d19af77b4b51e90f8a3a8de34
-  upstream: https://patch.msgid.link/20261003092104.520135-4-yaojiale02@163.com
-- `patches/0838-drm-msm-Properly-handle-msm_ioremap-without-name.patch`
-  source: https://git.kernel.org/torvalds/c/14fe0ea79e0e25efc603f6f4bc81cb5b813f0e69
-  upstream: https://lore.kernel.org/r/20260911-drm-msm-hdmi-fixes-before-eliza-v4-5-87bdb9f1987f@oss.qualcomm.com
-- `patches/0839-drm-msm-dsi-Fix-VM-leak-in-dsi_tx_buf_alloc_6g.patch`
-  source: https://git.kernel.org/torvalds/c/ab91ba61871a896ca2ecc6e048d80a152136da44
-  upstream: https://lore.kernel.org/r/20260916175738.2089950-1-vulab@iscas.ac.cn
-- `patches/0840-drm-msm-dp-Initialize-the-debugfs-connector-pointer.patch`
-  source: https://git.kernel.org/torvalds/c/c2f772ec52898a3f6967d17035da7b739465f81c
-  upstream: https://lore.kernel.org/r/20260930-msm-dp-hdr10-v1-11-dbbf8b2b42bc@radxa.com
-- `patches/0841-drm-msm-dp-don-t-report-link-training-success-after-.patch`
-  source: https://git.kernel.org/torvalds/c/a47987366e7fc2c05aeffc97f8e1f776e583f792
-  upstream: https://lore.kernel.org/r/20260925125314.16563-1-okerixx@gmail.com
-- `patches/0842-spmi-pmic-arb-return-0-in-spmi_pmic_arb_register_bus.patch`
-  source: https://git.kernel.org/torvalds/c/82f4c1948a4f951d7d501757a31c6a10eccd37ae
-  upstream: unknown
-- `patches/0843-spmi-Fix-potential-use-after-free-by-grabbing-of_nod.patch`
-  source: https://git.kernel.org/torvalds/c/f7aa9de4f2b197cdd704cdc476901b68ee128433
-  upstream: unknown
-- `patches/0844-ASoC-qcom-q6apm-clear-g_apm-on-driver-removal.patch`
-  source: https://git.kernel.org/torvalds/c/be2172758f2b7c801ae80b9c8d1510b31eeffdaa
-  upstream: https://patch.msgid.link/20260923-vmid-v4-v6-1-3d61a0319b1c@oss.qualcomm.com
-- `patches/0845-media-iris-Fix-bus_info-prefix-in-VIDIOC_QUERYCAP.patch`
-  source: https://git.kernel.org/torvalds/c/1facae9bc3c1cfcabc77184754d64c349831cbc5
-  upstream: unknown
-- `patches/0846-media-iris-Fix-frame-interval-enumeration-for-non-di.patch`
-  source: https://git.kernel.org/torvalds/c/3ad393b701dd99274f09403185f71ec7a93135bd
-  upstream: unknown
-- `patches/0847-Revert-media-iris-Add-Gen2-firmware-autodetect-and-f.patch`
-  source: https://git.kernel.org/torvalds/c/6f4eb91fa27644ed57cbb43fa44ce8eea02bce0c
-  upstream: unknown
 - `patches/0848-media-iris-Add-Gen2-firmware-autodetect-and-fallback.patch`
   source: https://git.kernel.org/torvalds/c/a9ff6152780577176fa00fcfa3480e73285099e3
   upstream: unknown
-- `patches/0849-ASoC-qcom-qdsp6-q6afe-fix-clk-vote-response-type-mis.patch`
-  source: https://git.kernel.org/torvalds/c/f3c7bee984aa0ba2b48a44e16a6f3ec2c27f851e
-  upstream: https://lore.kernel.org/all/5976946.DvuYhMxLoT@antlia/
-- `patches/0850-ASoC-qcom-q6apm-Fix-unmap-regions-response-handling.patch`
-  source: https://git.kernel.org/torvalds/c/4b832a2af523cbf857a977414c0f07d7f90a4c9d
-  upstream: https://patch.msgid.link/20261021041044.2080369-2-shengchao.guo@oss.qualcomm.com
-- `patches/0851-ASoC-qcom-q6apm-Clear-the-right-handle-on-pos-buffer.patch`
-  source: https://git.kernel.org/torvalds/c/43c69604271d8b54c494fde70bd4a9eaab7a974d
-  upstream: https://patch.msgid.link/20261021041044.2080369-3-shengchao.guo@oss.qualcomm.com
-- `patches/0852-ASoC-qcom-q6apm-Unmap-DSP-buffers-before-removing-th.patch`
-  source: https://git.kernel.org/torvalds/c/a51c5dd7f7fc7cdf4ae28fec4a013d8418d1cb53
-  upstream: https://patch.msgid.link/20261021041044.2080369-4-shengchao.guo@oss.qualcomm.com
-- `patches/0853-ASoC-qcom-audioreach-fix-module-cfg-blob-size-handli.patch`
-  source: https://git.kernel.org/torvalds/c/e21fb64a8c4aecae31ec63f994423ac944705c3e
-  upstream: https://patch.msgid.link/20261023171316.819857-2-srinivas.kandagatla@oss.qualcomm.com
-- `patches/0854-ASoC-codecs-wsa884x-Accept-temperatures-across-the-f.patch`
-  source: https://git.kernel.org/torvalds/c/00535515e3c14fbee20de4a1aa61cfb3390f0f50
-  upstream: https://patch.msgid.link/20261023171316.819857-3-srinivas.kandagatla@oss.qualcomm.com
-- `patches/0855-ASoC-codecs-wsa884x-disable-runtime-PM-on-unbind.patch`
-  source: https://git.kernel.org/torvalds/c/54c121eaeed8ee7751935db8100b6b5c57124db9
-  upstream: https://patch.msgid.link/20261023171316.819857-5-srinivas.kandagatla@oss.qualcomm.com
-- `patches/0856-ASoC-codecs-wsa884x-Fix-VI-sense-port-channel-count.patch`
-  source: https://git.kernel.org/torvalds/c/a6093f98cbfc4a717ef3d1048b0e38fb2035be98
-  upstream: https://patch.msgid.link/20261023171316.819857-7-srinivas.kandagatla@oss.qualcomm.com
 - `patches/0857-ASoC-codecs-wcd939x-fix-ref-leak-and-NULL-deref-with.patch`
   source: https://git.kernel.org/next/linux-next/c/9003f8ad9c4ea1a9f645874ccba6eb77e923120c
   upstream: https://patch.msgid.link/20261020170341.1641325-5-val@packett.cool
-- `patches/0858-ASoC-codecs-lpass-rx-macro-fix-PM-ref-leak-in-swclk_.patch`
-  source: https://git.kernel.org/next/linux-next/c/e2df0223ba6dbdf028c45b4a018e6b15642a39af
-  upstream: https://patch.msgid.link/20261028114501.2192-1-tangbin@cmss.chinamobile.com
 - `patches/0859-ASoC-qcom-qdsp6-Add-an-error-handling-path-in-q6usb_.patch`
   source: https://git.kernel.org/next/linux-next/c/789a11cc2f983c1733d081da9a9ccbfc1789e319
   upstream: https://patch.msgid.link/68e28df174c8524bef54cb437e568afcb8a82e1e.1792834312.git.christophe.jaillet@wanadoo.fr
-- `patches/0860-usb-typec-ucsi-Set-ucsi-connector-before-enabling-no.patch`
-  source: https://git.kernel.org/next/linux-next/c/5b4b83c2ffe8740f6f3e54ea4d4962a62c063ef1
-  upstream: https://patch.msgid.link/20260929092939.1806907-1-uttkarsh.aggarwal@oss.qualcomm.com
 - `patches/1400-serial-qcom-geni-Fix-port_ida-handling-for-console-a.patch`
   source: https://git.kernel.org/torvalds/c/37d7703dbd6ab1303be7be8d1b18df26892a0ed9
   upstream: https://patch.msgid.link/20260828-master-v1-1-1f8afa5f82c2@oss.qualcomm.com
@@ -1820,9 +1454,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/1402-thermal-drivers-qcom-tsens-Widen-temperature-limits-.patch`
   source: https://git.kernel.org/torvalds/c/eca1247443d41f695c389e4109c2d7986f8fd95e
   upstream: https://patch.msgid.link/20260508100700.772985-3-priyansh.jain@oss.qualcomm.com
-- `patches/1403-drm-msm-Fix-GMEM_BASE-on-a8xx.patch`
-  source: https://git.kernel.org/torvalds/c/6036663be30a411b895d4ce9ba4625abbec5943b
-  upstream: https://patch.msgid.link/20261029-drm-msm-gmem-base-fix-v2-1-26b338471b46@gmail.com
 - `patches/1404-ASoC-codecs-wcd-mbhc-guard-against-NULL-cfg-in-typec.patch`
   source: https://git.kernel.org/next/linux-next/c/f138c329457a5016bac445e20e4dc28a1a08c554
   upstream: https://patch.msgid.link/20261020170341.1641325-4-val@packett.cool
@@ -1841,21 +1472,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/1409-drm-msm-a6xx-Check-BX-dependency-vote-index.patch`
   source: https://git.kernel.org/torvalds/c/5933d2311e477e33c485c21e593d02f4190708ee
   upstream: https://patch.msgid.link/20261024-assorted-fixes-oct-v1-1-2977f974ddb7@oss.qualcomm.com
-- `patches/1410-drm-msm-gem-Decrement-loop-idx-if-handle-lookup-fail.patch`
-  source: https://git.kernel.org/torvalds/c/31708945d3647ad29f91def9d40dafa149ac66f1
-  upstream: https://patch.msgid.link/20261102172001.508440-4-robin.clark@oss.qualcomm.com
-- `patches/1411-drm-msm-gem-Fix-VM_BIND-range-check.patch`
-  source: https://git.kernel.org/torvalds/c/4f0af27c3aef5a9480712cbac4bee14f7509ae5f
-  upstream: https://patch.msgid.link/20261102172001.508440-2-robin.clark@oss.qualcomm.com
-- `patches/1412-drm-msm-gem-Clear-nr_ops-in-lookup_ops-failure-path.patch`
-  source: https://git.kernel.org/torvalds/c/b22f5d783eadbebe90481db0c48cecf719e71dad
-  upstream: https://patch.msgid.link/20261102172001.508440-5-robin.clark@oss.qualcomm.com
-- `patches/1413-drm-msm-gem-Disallow-nr_bos-for-VM_BIND-contexts.patch`
-  source: https://git.kernel.org/torvalds/c/b3b44f7508c7f01273ba773595b7787883ceb4e0
-  upstream: https://patch.msgid.link/20261102172001.508440-3-robin.clark@oss.qualcomm.com
-- `patches/1414-drm-msm-Fix-a-lock-leak-in-msm_ioctl_gem_info_set_me.patch`
-  source: https://git.kernel.org/torvalds/c/1e59855738454b14021b64115f0090eafc7526ae
-  upstream: https://patch.msgid.link/9671164f87138a0caf5c69b66129bbd6faf932f8.1793044688.git.bvanassche@acm.org
 - `patches/1415-mmc-sdhci-msm-Initialize-the-local-ios-in-msm_toggle.patch`
   source: https://git.kernel.org/next/linux-next/c/d4ad97dd0c872bb6a31f1daed8911b568f5d1f58
   upstream: unknown
@@ -1913,18 +1529,12 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/1433-wifi-ath11k-register-regulatory-before-wiphy.patch`
   source: https://git.kernel.org/next/linux-next/c/d99a4ad49d951a65d50314e52cae5026cea453f1
   upstream: https://patch.msgid.link/20261105072451.1710800-10-johannes@sipsolutions.net
-- `patches/1434-Bluetooth-hci_qca-clear-qca_memdump-when-discarding-.patch`
-  source: https://git.kernel.org/torvalds/c/45a25a1bfd267d9e420119a48e5291d7882395df
-  upstream: unknown
 - `patches/1435-Bluetooth-hci_qca-Don-t-use-the-serdev-port-after-a-.patch`
   source: https://git.kernel.org/torvalds/c/45e28b01e4d06282d03f08888f09722709d4b552
   upstream: unknown
 - `patches/1436-wifi-ath12k-fix-potential-OOB-access-due-to-unverifi.patch`
   source: https://git.kernel.org/next/linux-next/c/d709315edda1fe0742e1178a6085e1db69416af3
   upstream: https://patch.msgid.link/20261110-ath12k-logical-link-id-v5-1-26a3ed38db09@oss.qualcomm.com
-- `patches/1437-Revert-phy-qcom-qmp-pcie-Skip-PHY-reset-if-already-u.patch`
-  source: https://git.kernel.org/torvalds/c/9a07dfa7f6fe34e230de183c02a8180529091649
-  upstream: https://patch.msgid.link/20261013-qmp-pcie-skip-reset-revert-v1@michaelburch.net
 - `patches/1438-pmdomain-qcom-rpmhpd-don-t-clamp-gfx-and-gmxc-before.patch`
   source: https://git.kernel.org/torvalds/c/89625a08484d9f671ad76c7ec7c345edad301885
   upstream: https://lore.kernel.org/r/179248663855.32151.9955864156939592299@gmail.com
@@ -1934,18 +1544,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/1440-cpuidle-psci-Skip-SET_SUSPEND_MODE-when-OSI-is-unsup.patch`
   source: https://git.kernel.org/torvalds/c/6cb66a7c4897f5011b954c7ed15ffa43c9a49bf9
   upstream: unknown
-- `patches/1441-ASoC-qcom-audioreach-only-disconnect-the-route-a-mix.patch`
-  source: https://git.kernel.org/torvalds/c/562b2cc2aa88e039790248b5f1014c4850a7e528
-  upstream: https://patch.msgid.link/20261116-q6apm-fixes-v2-2-ea89fb43316a@proton.me
-- `patches/1442-ASoC-qcom-q6dsp-lpass-clocks-Set-driver-data-before-.patch`
-  source: https://git.kernel.org/torvalds/c/bd6e011c8121c909daf51c78b56bb3bf7f467889
-  upstream: https://patch.msgid.link/20261115-upstream-q6dsp-clk-drvdata-v1-1-4d7dbea52e52@gmail.com
-- `patches/1443-ASoC-qcom-q6apm-dai-reject-compress-rings-larger-tha.patch`
-  source: https://git.kernel.org/torvalds/c/3857bc06e5a40c5ebb62917147375a811f010aa0
-  upstream: https://patch.msgid.link/20261111080624.244291-2-julius@bairaktaris.de
-- `patches/1444-ASoC-qcom-q6asm-dai-reject-compress-rings-larger-tha.patch`
-  source: https://git.kernel.org/torvalds/c/4c15e549b7ad03183d10826da91e9ddc207a02cd
-  upstream: https://patch.msgid.link/20261111080624.244291-3-julius@bairaktaris.de
 - `patches/1445-usb-dwc3-qcom-Check-for-L2-only-when-suspending-a-ho.patch`
   source: https://git.kernel.org/next/linux-next/c/b39754cc01e9afb9a1f3725c5e6a455584f35725
   upstream: https://patch.msgid.link/20260928-dwc3-qcom-l2-check-v1-1-43c5c6e97922@gmail.com
@@ -1961,9 +1559,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/1449-soundwire-qcom-Prevent-pconfig-buffer-overflow-in-qc.patch`
   source: https://git.kernel.org/next/linux-next/c/d9ea256ee889f3db9f0bd07ce5d114ce92e31b4f
   upstream: https://patch.msgid.link/20261123075522.405347-7-lee@kernel.org
-- `patches/1450-ASoC-aw88166-fix-backup-restoring-the-RE-value-inste.patch`
-  source: https://git.kernel.org/torvalds/c/b0d43948d45bef795e4769b88179ba598382bc4f
-  upstream: https://patch.msgid.link/SN6PR19MB230389321D29F0C88582B4F6FC452@SN6PR19MB2303.namprd19.prod.outlook.com
 - `patches/1451-ASoC-aw88166-fix-clearing-of-SYSCTRL-bits.patch`
   source: https://git.kernel.org/next/linux-next/c/da290cad79b6e11bc6fb995ad2087f3eb54ecff8
   upstream: https://patch.msgid.link/SN6PR19MB2303CBDAF11DF2405D138159FC792@SN6PR19MB2303.namprd19.prod.outlook.com

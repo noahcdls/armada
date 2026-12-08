@@ -137,14 +137,6 @@ v3_20261002_anandu_e_misc_fastrpc_fix_context_leak_and_hang_on_signal_interrupte
 0535-scsi-ufs-core-fast-abort-unsupported-query-idns.patch
 0536-scsi-ufs-core-dynamically-disable-timestamp-on-unsupported-devices.patch
 0537-usb-xhci-pci-renesas-let-the-controller-power-off-in-suspend.patch
-0539-scsi-ufs-core-fix-a-deadlock-between-clock-scaling-and-device-commands.patch
-0539a-scsi-ufs-core-restore-jiffies-conversion-of-device-management-timeouts.patch
-0539b-scsi-ufs-core-remove-an-always-false-WARN_ONCE.patch
-0539c-scsi-ufs-core-add-a-helper-for-clearing-outstanding_reqs.patch
-0539d-scsi-ufs-core-fix-double-completion-in-ufshcd_clear_lu_cmds.patch
-0539e-scsi-ufs-core-fix-double-release-in-ufshcd_eh_timed_out.patch
-0539f-scsi-ufs-core-remove-completed-without-interrupt-path-in-ufshcd_abort.patch
-0539g-scsi-ufs-core-do-not-release-a-reserved-request-in-ufshcd_abort.patch
 0566-clk-qcom-gcc-sm8550-let-the-pcie-gdscs-collapse-in-suspend.patch
 0567-clk-qcom-gcc-sm8650-let-the-pcie-gdscs-collapse-in-suspend.patch
 0568-arm64-dts-qcom-sm8250-cpu-ddr-votes-active-only.patch
@@ -162,7 +154,6 @@ v3_20261002_anandu_e_misc_fastrpc_fix_context_leak_and_hang_on_signal_interrupte
 0541-soc-qcom-add-a-suspend-breadcrumb-trail.patch
 0561-soc-qcom-override-the-sm8750-pcie-state-manager-power-control.patch
 0566-soc-qcom-hand-the-sm8750-mdss-to-the-display-sequencer-at-suspend.patch
-0514-PCI-qcom-honor-iommu-map-cell-count.patch
 0514a-of-property-honor-iommu-cells-in-iommu-map-devlinks.patch
 
 # ============== SM8550 DTSI prerequisites ==============
@@ -179,7 +170,6 @@ v3_20261002_anandu_e_misc_fastrpc_fix_context_leak_and_hang_on_signal_interrupte
 # ============== Video decode ==============
 1030-media-iris-send-the-stream-POC-type.patch
 1031-media-iris-stop-AV1-tier-overwriting-HEVC-tier.patch
-v9_20260801_sachin_garg_media_iris_cache_work_mode_in_iris_set_stage.patch
 1032-media-iris-count-CABAC-cost-in-the-decoder-VSP-clock.patch
 1033-media-iris-add-decoder-display-delay-controls.patch
 1034-media-iris-decode-in-stage-1-for-decode-order.patch
@@ -247,7 +237,6 @@ v9_20260801_sachin_garg_media_iris_cache_work_mode_in_iris_set_stage.patch
 0743-arm64-dts-qcom-sm8750-Add-GPU-clock-IOMMU-nodes.patch
 0744-arm64-dts-qcom-sm8750-Add-GPU-and-GMU-nodes.patch
 0745-arm64-dts-qcom-sm8750-Add-GPU-cooling.patch
-0746-dt-bindings-clock-qcom-sm8750-gcc-Add-CX-power-domai.patch
 0747-clk-qcom-gcc-sm8750-Tie-the-CX-power-domain-to-contr.patch
 0748-arm64-dts-qcom-sm8750-Add-GCC-CX-power-domain.patch
 0035-arm64-dts-qcom-sm8750-set-CPU-capacity-dmips-mhz.patch
@@ -258,7 +247,6 @@ v9_20260801_sachin_garg_media_iris_cache_work_mode_in_iris_set_stage.patch
 0038c-arm64-dts-qcom-sm8750-poll-the-GPU-thermal-zones-while-throttling.patch
 0749-drm-msm-a8xx-Add-support-for-Adreno-830-GPU.patch
 0049c-drm-msm-a8xx-accept-the-A830-chip-id-0x44050000.patch
-0750-drm-msm-a8xx-report-the-GMEM-size-of-the-active-slic.patch
 0039-wifi-ath12k-add-initial-hardware-definition-for-WCN7.patch
 0040-wifi-ath12k-send-QDSS-config-when-CNSS_QDSS_CFG_MISS.patch
 0041-wifi-ath12k-disable-CNSS_QDSS_CFG_MISS_V01-for-the-W.patch
@@ -311,36 +299,10 @@ v9_20260801_sachin_garg_media_iris_cache_work_mode_in_iris_set_stage.patch
 0572-pmdomain-core-Add-a-genpd-config-to-support-unknown-.patch
 0573-cpuidle-psci-Initialize-the-PM-domains-in-powered-of.patch
 0574-cpuidle-psci-Move-initialization-a-bit-earlier-in-th.patch
-0575-thermal-drivers-qcom-spmi-temp-alarm-Fix-temp_map-in.patch
-0576-wifi-ath12k-fix-out-of-bounds-access-on-TX-stats-arr.patch
-0577-wifi-ath12k-Reserve-space-for-a-string-terminator.patch
-0578-wifi-ath12k-Free-allocated-CE-IRQs-on-request_irq-fa.patch
-0579-drm-msm-dpu-compute-the-CRTC-bandwidth-from-the-stat.patch
 
 # ============== Upstream fixes not in Linux 7.3 (linux-next / posted) ==============
-0700-wifi-mac80211-fix-unauthorised-port-check-for-encap-.patch
-0701-wifi-mac80211-fix-key-selection-for-encap-offload-fr.patch
-0702-wifi-mac80211-don-t-send-encap-offload-frames-unencr.patch
-0703-wifi-mac80211-drop-encap-offload-frames-with-a-taint.patch
-0704-mac80211-tx-Use-info-flags-in-ieee80211_tx_h_select_.patch
-0705-wifi-mac80211-don-t-reset-the-TXQ-scheduling-round-n.patch
-0708-wifi-ath12k-fix-truncated-TX-buffer-DMA-address-in-M.patch
-0709-wifi-ath12k-fix-stale-skb-pointers-after-aligned-TX-.patch
-0710-wifi-ath12k-fix-DMA-unwind-for-ext-MSDU-descriptor-r.patch
-0711-wifi-ath12k-signal-regd-update-completion-when-reg-e.patch
-0712-soc-qcom-pmic_glink-Avoid-losing-early-rpmsg-probe.patch
-0713-soc-qcom-pmic_glink-Fix-device-access-from-worker-du.patch
-0714-drm-msm-Fix-vm_bo-use-after-free-in-with_vm_locks.patch
-0716-clk-qcom-rcg2-Initialize-shared-floor-clock-state.patch
-0717-clk-qcom-rcg2-Clear-force-enable-after-rate-failure.patch
-0718-clk-qcom-rcg2-Propagate-force-enable-status-errors.patch
-0719-firmware-qcom_scm-handle-empty-PAS-resource-table.patch
-0722-drm-msm-a6xx-Honor-perfmode_bw-threshold-on-A8x.patch
-0723-drm-msm-a6xx-Fix-RPMH-dependency-votes.patch
-0724-drm-msm-a6xx-Fix-secondary-rail-vote-in-ARC-votes.patch
 0726-phy-qualcomm-phy-qcom-eusb2-repeater-Fix-SMB-Power-l.patch
 0727-drm-msm-dsi-fix-AHB-clock-staying-enabled-across-sus.patch
-0730-soundwire-qcom-disable-the-interrupt-before-gating-the-clock.patch
 0731-Bluetooth-hci_qca-reset-the-in-band-sleep-state-on-power-off.patch
 0732-arm64-dts-qcom-disable-the-qce-crypto-engine.patch
 1021-wifi-ath12k-fix-single-pdev-frequency-ranges.patch
@@ -348,48 +310,17 @@ v9_20260801_sachin_garg_media_iris_cache_work_mode_in_iris_set_stage.patch
 1023-wifi-ath12k-protect-TX-during-associated-range-scans.patch
 
 # ============== Upstream fixes from linux-next (7.4 merge window) ==============
-0751-ASoC-codecs-lpass-wsa-macro-use-v2.5-Compander1-addr.patch
-0752-drm-msm-dpu-disable-the-slave-encoder-before-the-mas.patch
-0753-drm-msm-dpu-round-up-the-compressed-INTF-width.patch
-0754-PCI-pwrctrl-Power-off-child-devices-on-power-on-fail.patch
-0755-PCI-qcom-Ignore-ENODEV-after-Root-Port-reset.patch
 0756-PCI-qcom-Block-accesses-to-downstream-devices-on-lin.patch
 0757-serial-qcom-geni-Drop-unsafe-rx_buf-realloc-from-set.patch
 0758-usb-typec-ucsi-allow-retries-of-ucsi_resume_work.patch
-0759-media-iris-Fix-power-off-ordering-to-disable-power-d.patch
-0760-media-iris-reject-open-when-the-session-limit-is-rea.patch
-0761-media-iris-reference-count-video-instances.patch
-0762-media-iris-reset-AHB-bridge-before-enabling-HW-mode.patch
-0763-media-iris-avoid-bit-depth-validation-for-capture-fo.patch
-0764-media-iris-Fix-iova-allocation-from-restrict-region.patch
-0765-clk-qcom-alpha-pll-Check-Lucid-Ole-PLL-status-before.patch
-0766-wifi-ath12k-avoid-IDR-mutation-during-vif-mgmt-TX-cl.patch
-0767-wifi-ath12k-avoid-IDR-mutation-during-pending-mgmt-T.patch
-0768-wifi-ath12k-validate-MAC-PHY-capability-count-before.patch
 0769-wifi-ath12k-clear-dangling-channel-pointers-on-error.patch
-0770-wifi-ath12k-Free-allocated-external-IRQs-on-request_.patch
-0771-firmware-qcom_scm-align-PAS-resource-table-retry.patch
-0772-media-iris-cancel-sys-error-work-on-driver-removal.patch
-0773-media-iris-fail-firmware-boot-on-invalid-uc_region.patch
-0774-media-iris-take-core-lock-when-scanning-the-instance.patch
-0775-media-iris-guard-against-a-NULL-hfi_sys_ops-in-the-i.patch
 0776-wifi-ath12k-use-per-device-max-QMI-chunk-size.patch
 0777-wifi-ath12k-clear-chunk-paddr-and-size-in-ath12k_qmi.patch
 0778-wifi-ath12k-align-QMI-target-memory-to-64-KB.patch
 0779-drm-msm-a6xx-Factor-out-RPMh-arc-vote-helpers.patch
 0780-drm-msm-a6xx-Add-BX-rail-support-to-GMU-dependency-v.patch
 0781-drm-msm-a6xx-Clamp-MX-dependency-vote.patch
-0782-drm-msm-a6xx-fix-use-after-free-of-OPP-in-a6xx_pm_re.patch
-0783-drm-msm-a6xx-check-pm_runtime_resume_and_get-during-.patch
-0784-power-supply-qcom_battmgr-report-the-USB-type-from-U.patch
-0785-power-supply-qcom_battmgr-Notify-charger-supplies-of.patch
-0786-power-supply-qcom_battmgr-report-full-batteries.patch
 0787-serial-qcom-geni-power-the-console-back-up-on-system.patch
-0788-soc-qcom-geni-se-Fix-endian-conversion-for-serial_pr.patch
-0789-soc-qcom-geni-se-Widen-fw_size-to-u32-to-prevent-wra.patch
-0790-soc-qcom-geni-se-Fix-fw_end-computed-before-round-up.patch
-0791-soc-qcom-geni-se-Fix-write-to-read-only-firmware-buf.patch
-0792-soc-qcom-geni-se-provide-PROG_RAM_DEPTH-for-I2C-HUB-.patch
 0793-usb-dwc3-qcom-Defer-VBUS-override-update-during-syst.patch
 0794-soc-qcom-pmic_glink-Hold-back-notifications-over-sys.patch
 0795-soc-qcom-pmic_glink-Report-wakeup-events-on-behalf-o.patch
@@ -401,24 +332,12 @@ v9_20260801_sachin_garg_media_iris_cache_work_mode_in_iris_set_stage.patch
 0800-dt-bindings-clock-qcom-sm8450-videocc-Fix-clock-inpu.patch
 0801-arm64-dts-qcom-sm8750-Fix-videocc-clock-inputs.patch
 0802-wifi-ath12k-Fix-missing-station-power-save-configura.patch
-0803-PCI-pwrctrl-Only-destroy-devices-created-by-pwrctrl-.patch
-0804-PCI-pwrctrl-generic-Fix-leaking-array-from-of_regula.patch
-0805-PCI-qcom-Only-check-bridge-nodes-for-PERST-GPIOs.patch
-0806-firmware-qcom-tzmem-Use-DO_ONCE_SLEEPABLE-in-qcom_tz.patch
-0807-ASoC-qcom-q6apm-dai-wrap-the-position-of-a-full-ring.patch
-0808-ASoC-qcom-q6apm-reset-the-hw-pointer-with-the-fragme.patch
-0809-ASoC-qcom-q6asm-dai-wrap-the-position-of-a-full-ring.patch
-0810-ASoC-qcom-q6apm-Guard-callbacks-until-probe-data-is-.patch
 0811-soc-qcom-apr-Publish-GPR-callback-before-client-prob.patch
-0812-ASoC-codecs-wcd939x-read-the-SoundWire-port-switches.patch
-0813-usb-typec-ucsi-Skip-CAM-query-when-partner-has-no-al.patch
 0814-drm-msm-dp-wake-threaded-handler-for-HPD-IRQs.patch
 0815-phy-qcom-qmp-combo-delay-Type-C-mux-switch-while-DP-.patch
 0816-arm64-dts-qcom-sm8750-bind-traceNoC-on-the-platform-.patch
 0817-arm64-dts-qcom-sm8250-Fix-PCIe-wake-GPIO-polarity.patch
 0818-wifi-ath12k-fix-incorrect-channel-survey-index.patch
-0819-wifi-ath11k-fix-sporadic-WLAN-initialization-failure.patch
-0820-wifi-ath11k-unregister-PM-notifier-on-QMI-init-failu.patch
 
 # ============== Firmware ==============
 # OpenABL: UEFI variables through QSEECOM on its chipsets
@@ -480,63 +399,22 @@ v9_20260801_sachin_garg_media_iris_cache_work_mode_in_iris_set_stage.patch
 1307-input-pm8941-pwrkey-ignore-presses-while-lid-is-closed.patch
 
 # ============== Upstream fixes on top of Linux 7.3, November 2026 sweep ==============
-0821-mailbox-qcom-ipcc-Remove-redundant-mbox_controller_u.patch
-0822-mailbox-qcom-ipcc-Guard-against-NULL-con_priv-in-sen.patch
-0823-mailbox-qcom-ipcc-remove-stray-disable_irq_wake-call.patch
-0824-arm64-dts-qcom-eliza-Connect-USB3-PHY-pipe-clock-to-.patch
-0825-soc-qcom-smem-fix-32-bit-overflow-in-DDR-frequency-c.patch
-0826-soc-qcom-smem-Fix-byte-order-in-v3-14-frequency-pars.patch
-0827-soc-qcom-smem-Fix-signedness-bug-in-smem_dram_parse.patch
-0828-soc-qcom-apr-clean-up-failed-service-registrations.patch
-0829-soc-qcom-pmic_pdcharger_ulog-prevent-work-requeue-du.patch
-0830-wifi-ath11k-Fix-possible-memory-leak-in-ath11k_dp_sr.patch
 0831-wifi-ath11k-disable-interrupts-during-firmware-crash.patch
-0832-wifi-ath11k-modify-null-check-logic-in-ath11k_ce_rx_.patch
-0833-wifi-ath11k-fix-locking-problem-in-ath11k_dp_rx_tid_.patch
-0834-wifi-ath11k-fix-reg_info_store-leak-in-ath11k_servic.patch
 0835-wifi-ath11k-fix-unbalanced-IRQ-enable-disable-during.patch
-0836-wifi-ath11k-avoid-IDR-mutation-during-pending-mgmt-T.patch
-0837-wifi-ath11k-avoid-IDR-mutation-during-vif-mgmt-TX-cl.patch
-0838-drm-msm-Properly-handle-msm_ioremap-without-name.patch
-0839-drm-msm-dsi-Fix-VM-leak-in-dsi_tx_buf_alloc_6g.patch
-0840-drm-msm-dp-Initialize-the-debugfs-connector-pointer.patch
-0841-drm-msm-dp-don-t-report-link-training-success-after-.patch
-0842-spmi-pmic-arb-return-0-in-spmi_pmic_arb_register_bus.patch
-0843-spmi-Fix-potential-use-after-free-by-grabbing-of_nod.patch
-0844-ASoC-qcom-q6apm-clear-g_apm-on-driver-removal.patch
-0845-media-iris-Fix-bus_info-prefix-in-VIDIOC_QUERYCAP.patch
-0846-media-iris-Fix-frame-interval-enumeration-for-non-di.patch
-0847-Revert-media-iris-Add-Gen2-firmware-autodetect-and-f.patch
 0848-media-iris-Add-Gen2-firmware-autodetect-and-fallback.patch
-0849-ASoC-qcom-qdsp6-q6afe-fix-clk-vote-response-type-mis.patch
-0850-ASoC-qcom-q6apm-Fix-unmap-regions-response-handling.patch
-0851-ASoC-qcom-q6apm-Clear-the-right-handle-on-pos-buffer.patch
-0852-ASoC-qcom-q6apm-Unmap-DSP-buffers-before-removing-th.patch
-0853-ASoC-qcom-audioreach-fix-module-cfg-blob-size-handli.patch
-0854-ASoC-codecs-wsa884x-Accept-temperatures-across-the-f.patch
-0855-ASoC-codecs-wsa884x-disable-runtime-PM-on-unbind.patch
-0856-ASoC-codecs-wsa884x-Fix-VI-sense-port-channel-count.patch
 0857-ASoC-codecs-wcd939x-fix-ref-leak-and-NULL-deref-with.patch
-0858-ASoC-codecs-lpass-rx-macro-fix-PM-ref-leak-in-swclk_.patch
 0859-ASoC-qcom-qdsp6-Add-an-error-handling-path-in-q6usb_.patch
-0860-usb-typec-ucsi-Set-ucsi-connector-before-enabling-no.patch
 
 # ============== Upstream fixes on top of Linux 7.3, December 2026 sweep ==============
 1400-serial-qcom-geni-Fix-port_ida-handling-for-console-a.patch
 1401-serial-qcom-geni-Avoid-double-free-of-PM-domain-list.patch
 1402-thermal-drivers-qcom-tsens-Widen-temperature-limits-.patch
-1403-drm-msm-Fix-GMEM_BASE-on-a8xx.patch
 1404-ASoC-codecs-wcd-mbhc-guard-against-NULL-cfg-in-typec.patch
 1405-drm-msm-a6xx-Reset-preemption-records-across-suspend.patch
 1406-drm-msm-a6xx-Fix-stale-boot-up-BW-vote.patch
 1407-drm-msm-devfreq-Record-idle_time-at-GPU-idle-onset.patch
 1408-drm-msm-a6xx-Fix-GMU-shutdown-idle-check.patch
 1409-drm-msm-a6xx-Check-BX-dependency-vote-index.patch
-1410-drm-msm-gem-Decrement-loop-idx-if-handle-lookup-fail.patch
-1411-drm-msm-gem-Fix-VM_BIND-range-check.patch
-1412-drm-msm-gem-Clear-nr_ops-in-lookup_ops-failure-path.patch
-1413-drm-msm-gem-Disallow-nr_bos-for-VM_BIND-contexts.patch
-1414-drm-msm-Fix-a-lock-leak-in-msm_ioctl_gem_info_set_me.patch
 1415-mmc-sdhci-msm-Initialize-the-local-ios-in-msm_toggle.patch
 1416-wifi-ath11k-Reject-short-management-RX-frames.patch
 1417-arm64-dts-qcom-sm8550-Add-missing-CPU7-3.36GHz-OPP.patch
@@ -556,23 +434,16 @@ v9_20260801_sachin_garg_media_iris_cache_work_mode_in_iris_set_stage.patch
 1431-wifi-ath12k-Fix-potential-SRNG-configuration-leak-on.patch
 1432-wifi-ath12k-register-regulatory-before-wiphy.patch
 1433-wifi-ath11k-register-regulatory-before-wiphy.patch
-1434-Bluetooth-hci_qca-clear-qca_memdump-when-discarding-.patch
 1435-Bluetooth-hci_qca-Don-t-use-the-serdev-port-after-a-.patch
 1436-wifi-ath12k-fix-potential-OOB-access-due-to-unverifi.patch
-1437-Revert-phy-qcom-qmp-pcie-Skip-PHY-reset-if-already-u.patch
 1438-pmdomain-qcom-rpmhpd-don-t-clamp-gfx-and-gmxc-before.patch
 1439-ASoC-codecs-wcd-mbhc-v2-cancel-button-long-press-wor.patch
 1440-cpuidle-psci-Skip-SET_SUSPEND_MODE-when-OSI-is-unsup.patch
-1441-ASoC-qcom-audioreach-only-disconnect-the-route-a-mix.patch
-1442-ASoC-qcom-q6dsp-lpass-clocks-Set-driver-data-before-.patch
-1443-ASoC-qcom-q6apm-dai-reject-compress-rings-larger-tha.patch
-1444-ASoC-qcom-q6asm-dai-reject-compress-rings-larger-tha.patch
 1445-usb-dwc3-qcom-Check-for-L2-only-when-suspending-a-ho.patch
 1446-Input-pm8941-pwrkey-report-wakeup-events.patch
 1447-soundwire-bus-Hold-bus_lock-when-looking-up-slave-de.patch
 1448-soundwire-stream-Prevent-m_rt_count-underflow-in-sdw.patch
 1449-soundwire-qcom-Prevent-pconfig-buffer-overflow-in-qc.patch
-1450-ASoC-aw88166-fix-backup-restoring-the-RE-value-inste.patch
 1451-ASoC-aw88166-fix-clearing-of-SYSCTRL-bits.patch
 1452-drm-msm-a6xx-fall-back-to-MX-when-gmxc.lvl-has-no-le.patch
 1453-drm-msm-adreno-Fix-PROTECT-span-length.patch
