@@ -23,7 +23,7 @@ const STEAM_SHORTCUT_APP_TYPE = 1073741824;
 // Linux Runtimes and FEX never get launch options or a compat pin.
 const MANAGED_APP_TYPES = new Set([1, 2, 8]);
 
-function isManagedType(type: number | null): boolean {
+export function isManagedType(type: number | null): boolean {
   return type !== null && MANAGED_APP_TYPES.has(type);
 }
 
@@ -53,7 +53,9 @@ let pendingPolicy: {
 let protonToolsCache: CompatTool[] = [];
 let protonToolsCachedAt = 0;
 let protonToolsRequest: Promise<CompatTool[]> | null = null;
-const compatWrites = new Map<string, CompatState>();
+const STEAM_WRITE_GRACE_MS = 5000;
+type PendingCompat = { value: CompatState; previous: CompatState[]; expires: number };
+const compatWrites = new Map<string, PendingCompat>();
 const compatListeners = new Map<string, Set<(state: CompatState | null) => void>>();
 const detailsRequests = new Map<string, Promise<any>>();
 const failedMigrations = new Map<string, { previousTool: string; state: CompatState | null }>();
@@ -62,12 +64,14 @@ function compatState(appid: string, details: any): CompatState | null {
   const state = typeof details?.strCompatToolName === "string" ? { tool: details.strCompatToolName, priority: Number(details.nCompatToolPriority || 0) } : null;
   const written = compatWrites.get(appid);
   if (!written) return state;
-  const confirmed = state && (written.priority < 250 ? state.priority < 250 : state.priority >= 250 && state.tool === written.tool);
-  if (confirmed) {
-    compatWrites.delete(appid);
-    return state;
+  const matches = (first: CompatState, second: CompatState) =>
+    first.priority < 250 ? second.priority < 250 : second.priority >= 250 && first.tool === second.tool;
+  const stale = state && (!written.previous.length || written.previous.some((previous) => matches(previous, state)));
+  if (Date.now() < written.expires && (!state || stale) && !(state && matches(written.value, state))) {
+    return written.value.priority < 250 && state ? { ...state, priority: 0 } : written.value;
   }
-  return written.priority < 250 && state ? { ...state, priority: 0 } : written;
+  compatWrites.delete(appid);
+  return state;
 }
 
 export function subscribeCompatState(appid: string, listener: (state: CompatState | null) => void): () => void {
@@ -267,10 +271,16 @@ export async function specifyCompatTool(appid: string, toolName: string): Promis
   const store = apps();
   if (!store?.SpecifyCompatTool) throw new Error("Steam compatibility settings are unavailable");
   const tool = toolName === FOLLOW_STEAM_COMPAT ? "" : toolName;
+  const details = appDetails(appid);
+  const native = typeof details?.strCompatToolName === "string"
+    ? { tool: details.strCompatToolName, priority: Number(details.nCompatToolPriority || 0) } : null;
+  const pending = compatWrites.get(appid);
+  const previous = pending && pending.expires > Date.now() ? [...pending.previous, pending.value] : [];
+  if (native) previous.push(native);
   await store.SpecifyCompatTool(Number(appid), tool);
   // Steam can acknowledge the write before its details cache changes.
   const state = { tool, priority: tool ? 250 : 0 };
-  compatWrites.set(appid, state);
+  compatWrites.set(appid, { value: state, previous, expires: Date.now() + STEAM_WRITE_GRACE_MS });
   for (const listener of compatListeners.get(appid) || []) listener(state);
 }
 
@@ -505,23 +515,27 @@ async function applyWindowsCompatDefault(appid: string): Promise<boolean> {
   if (type === null) return false;
   if (!isManagedType(type)) return true;
   if (handledAppids.has(appid)) return true;
-  const details = await resolveSettledCompatDetails(appid);
-  if (!details) return false;
-  if (!autoApplyCompat || handledHistoryLoaded === false || windowsCompatTool === FOLLOW_STEAM_COMPAT || Number(details.nCompatToolPriority || 0) >= 250) {
+  const state = await resolveCompatState(appid);
+  if (!state) return false;
+  if (!autoApplyCompat || handledHistoryLoaded === false || windowsCompatTool === FOLLOW_STEAM_COMPAT || state.priority >= 250) {
     markCompatHandled(appid);
     return true;
   }
-  const route = await resolveCompatRoute(String(details.strCompatToolName || ""));
+  const route = await resolveCompatRoute(state.tool);
   return applyCompatDefaultForRoute(appid, route);
 }
 
 async function applyGamePolicy(appid: string, nonSteam = false): Promise<boolean> {
-  if (await resolveOverviewType(appid) === null || !(await resolveDetails(appid))) return false;
+  const type = await resolveOverviewType(appid);
+  if (type === null || !(await resolveDetails(appid))) return false;
+  // Settling takes up to 500 ms per game, so it happens before the queue rather than serializing the sweep.
+  const settled = nonSteam || !isManagedType(type) || handledAppids.has(appid) || explicitCompatAppids.has(appid)
+    || !!(await resolveSettledCompatDetails(appid));
   return runGameSettingsMutation(async () => {
     const wrapped = await applyLaunchWrapperToGame(appid, nonSteam);
     if (nonSteam || explicitCompatAppids.has(appid)) return wrapped;
-    const compat = await applyWindowsCompatDefault(appid);
-    return wrapped && compat;
+    // An unsettled game still gets the wrapper; the retry rounds handle its compat step.
+    return settled && await applyWindowsCompatDefault(appid) && wrapped;
   }, "background");
 }
 
@@ -562,7 +576,7 @@ export async function migrateWindowsCompatTool(
       let state: CompatState | null = null;
       try {
         const type = await resolveOverviewType(appid);
-        if (type === null) throw new Error("Steam game details are unavailable");
+        // No overview after polling: Steam no longer knows the app, e.g. a profile for a removed shortcut.
         if (!isManagedType(type)) { failedMigrations.delete(appid); continue; }
         state = await resolveCompatState(appid);
         if (!state) throw new Error("Steam game details are unavailable");
@@ -597,10 +611,8 @@ export async function migrateWindowsCompatTool(
 
 export async function resetCompatToolToDefault(appid: string, pinnedAppids?: string[] | null): Promise<string> {
   const type = await resolveOverviewType(appid);
-  if (type === STEAM_SHORTCUT_APP_TYPE) {
-    await specifyCompatTool(appid, "");
-    return "";
-  }
+  // A shortcut has no Armada default, and its tool (Proton, Lepton) is often what makes it launch.
+  if (type === STEAM_SHORTCUT_APP_TYPE) return "";
   if (!isManagedType(type)) throw new Error("Steam game details are unavailable");
   const tool = await effectiveWindowsCompatTool();
   if (tool === FOLLOW_STEAM_COMPAT) {
@@ -622,6 +634,10 @@ export async function resetCompatToolToDefault(appid: string, pinnedAppids?: str
   return route === "windows" ? tool : "";
 }
 
+export function isShortcutType(type: number | null | undefined): boolean {
+  return type === STEAM_SHORTCUT_APP_TYPE;
+}
+
 // Unknown app_type (overview not loaded yet) is treated as a game so a real game is never hidden.
 export function isGameApp(appid: string): boolean {
   try {
@@ -634,8 +650,7 @@ export function isGameApp(appid: string): boolean {
 
 export function isNonSteamApp(appid: string): boolean {
   try {
-    return (window as any).appStore?.GetAppOverviewByAppID?.(Number(appid))?.app_type
-      === STEAM_SHORTCUT_APP_TYPE;
+    return isShortcutType(window.appStore?.GetAppOverviewByAppID?.(Number(appid))?.app_type);
   } catch (error) {
     return false;
   }

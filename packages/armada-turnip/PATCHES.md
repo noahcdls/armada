@@ -49,7 +49,8 @@ copies, so each tracks its own Mesa.
 - `patches/0020-tu-emulate-mesh-shaders.patch`
   source: https://github.com/WinNative-Emu/Drivers/blob/c71f600a2977a141f21a922c9ed2e14fb09b13d3/linux/patches/0001-tu-Emulate-VK_EXT_mesh_shader-with-compute.patch
   affects: A7xx and A8xx
-  notes: rebased onto the Mesa main pin
+  notes: rebased onto the Mesa main pin; the mesh and task dispatches write `SP_CS_WGE_CNTL`
+  themselves, as `tu_dispatch()` does since it left the compute program state
 - `patches/0021-ir3-support-half-wave-subgroups.patch`
   source: https://github.com/WinNative-Emu/Drivers/blob/c71f600a2977a141f21a922c9ed2e14fb09b13d3/linux/patches/0002-tu-ir3-Support-a-required-subgroup-size-of-half-a-wa.patch
   affects: A722, A740, A750, A830 (not A650)
@@ -62,3 +63,10 @@ copies, so each tracks its own Mesa.
   source: https://github.com/WinNative-Emu/Drivers/blob/c71f600a2977a141f21a922c9ed2e14fb09b13d3/linux/patches/0004-tu-Invalidate-bindless-descriptors-through-the-A8XX-.patch
   affects: A8xx
   notes: flush hunk dropped (upstream c88b6ebd3 covers it); rebased onto the Mesa main pin
+- `patches/0024-tu-a8xx-reset-lrz-cntl-after-lrz-flush.patch`
+  source: https://github.com/Droid-Deck/Drivers/blob/b3b8cd7880b7bfa7ac79b8e2a92bca6999088491/patches/lrz/0001-tu-a8xx-lrz-reset-cntl-after-flush.patch
+  affects: A8xx
+  notes: header and description added
+- `patches/0025-tu-skip-flush-invalidate-of-host-coherent-memory.patch`
+  source: armada
+  affects: all GPUs (Turnip; games that flush or invalidate HOST_COHERENT memory, e.g. DOOM (2016))

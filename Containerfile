@@ -20,9 +20,11 @@ ARG KERNEL_REF
 ARG INPUTPLUMBER_REF
 ARG LIBSSC_REF
 ARG HEXAGONRPC_REF
+ARG FASTRPC_REF
 ARG STEAMOS_MANAGER_REF
 ARG NETWORKMANAGER_REF
 ARG WPA_SUPPLICANT_REF
+ARG WIREPLUMBER_REF
 ARG SCX_SCHEDS_REF
 ARG JUPITER_HW_SUPPORT_REF
 ARG MESA_ANDROID_REF
@@ -71,11 +73,15 @@ FROM ${LIBSSC_REF} AS libssc
 
 FROM ${HEXAGONRPC_REF} AS hexagonrpc
 
+FROM ${FASTRPC_REF} AS fastrpc
+
 FROM ${STEAMOS_MANAGER_REF} AS steamos-manager
 
 FROM ${NETWORKMANAGER_REF} AS networkmanager
 
 FROM ${WPA_SUPPLICANT_REF} AS wpa_supplicant
+
+FROM ${WIREPLUMBER_REF} AS wireplumber
 
 FROM ${SCX_SCHEDS_REF} AS scx-scheds
 
@@ -152,9 +158,11 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=bind,from=inputplumber,source=/rpms,target=/packages/inputplumber \
     --mount=type=bind,from=libssc,source=/rpms,target=/packages/libssc \
     --mount=type=bind,from=hexagonrpc,source=/rpms,target=/packages/hexagonrpc \
+    --mount=type=bind,from=fastrpc,source=/rpms,target=/packages/fastrpc \
     --mount=type=bind,from=steamos-manager,source=/rpms,target=/packages/steamos-manager \
     --mount=type=bind,from=networkmanager,source=/rpms,target=/packages/networkmanager \
     --mount=type=bind,from=wpa_supplicant,source=/rpms,target=/packages/wpa_supplicant \
+    --mount=type=bind,from=wireplumber,source=/rpms,target=/packages/wireplumber \
     --mount=type=bind,from=scx-scheds,source=/rpms,target=/packages/scx-scheds \
     --mount=type=bind,from=jupiter-hw-support,source=/rpms,target=/packages/jupiter-hw-support \
     --mount=type=bind,from=mesa-android,source=/,target=/packages/mesa-android \

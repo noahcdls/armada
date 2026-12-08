@@ -6,6 +6,17 @@ export function gameCompatSelection(settings: GameTweak, state: CompatState | nu
   return settings.steamCompatTool ?? cached ?? compatSelection(state, defaultTool);
 }
 
+export function steamCompatSelection(settings: GameTweak, state: CompatState, defaultTool: string): string {
+  const saved = settings.steamCompatTool;
+  if (state.priority >= 250 && state.tool) {
+    if (saved === state.tool) return saved;
+    if ((!saved || saved === USE_DEFAULT_COMPAT) && state.tool === defaultTool) return USE_DEFAULT_COMPAT;
+    return state.tool;
+  }
+  return saved === USE_DEFAULT_COMPAT && defaultTool === FOLLOW_STEAM_COMPAT
+    ? USE_DEFAULT_COMPAT : FOLLOW_STEAM_COMPAT;
+}
+
 export function gameProfileEnabled(settings: GameTweak, tool: string, resolution: string): boolean {
   if (typeof settings.enabled === "boolean") return settings.enabled;
   if (Object.keys(settings).some((key) => key !== "name")) return true;
@@ -31,8 +42,8 @@ export async function changeGameProfile(
   if (!compat) throw new Error("Steam compatibility settings are unavailable");
   const patch = {
     enabled,
-    steamCompatTool: settings.steamCompatTool ?? (enabled ? USE_DEFAULT_COMPAT : steam.compatSelection(compat)),
-    steamResolution: settings.steamResolution ?? (enabled ? "Default" : resolution || "Default"),
+    steamCompatTool: enabled ? settings.steamCompatTool ?? USE_DEFAULT_COMPAT : steam.compatSelection(compat),
+    steamResolution: enabled ? settings.steamResolution ?? "Default" : resolution || "Default",
   };
   try {
     await steam.selectCompat(enabled ? patch.steamCompatTool : USE_DEFAULT_COMPAT);
@@ -98,13 +109,13 @@ export async function deleteGameProfiles(
   profiles: Record<string, GameTweak>,
   defaults: ResetDefaults,
   persist: (removed: string[]) => Promise<void>,
-): Promise<{ unavailable: string[]; failures: string[] }> {
+): Promise<{ failures: string[] }> {
   const ids = Object.keys(profiles);
   const active = ids.filter((id) => profiles[id].enabled !== false);
   const resolved = await resolveProfileAppids(active);
   const available = new Set(resolved);
-  const unavailable = active.filter((id) => !available.has(id));
-  const removed = ids.filter((id) => profiles[id].enabled === false);
+  // Steam has nothing left to reset for an app it no longer knows, e.g. a removed shortcut.
+  const removed = ids.filter((id) => profiles[id].enabled === false || !available.has(id));
   const rollback = new Map<string, () => Promise<void>>();
   const failures: string[] = [];
   let next = 0;
@@ -127,5 +138,5 @@ export async function deleteGameProfiles(
       await rollbackAfterFailure([...rollback.values()], error);
     }
   }
-  return { unavailable, failures };
+  return { failures };
 }
