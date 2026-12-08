@@ -21,6 +21,9 @@ this left the WCD9395 RX device unattached, and the headphones silent,
 after some resumes from system suspend; with this the enumeration was
 restarted and the device came back each time.
 ---
+
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index ef8340dc0fcf..0448f493afb0 100644
 --- a/drivers/soundwire/qcom.c
 +++ b/drivers/soundwire/qcom.c
 @@ -88,6 +88,7 @@
@@ -40,7 +43,7 @@ restarted and the device came back each time.
  #define QCOM_SWRM_MAX_RD_LEN					0x1
  #define DEFAULT_CLK_FREQ					9600000
  #define SWR_INVALID_PARAM					0xFF
-@@ -223,6 +226,7 @@
+@@ -223,6 +226,7 @@ struct qcom_swrm_ctrl {
  	int (*reg_read)(struct qcom_swrm_ctrl *ctrl, int reg, u32 *val);
  	int (*reg_write)(struct qcom_swrm_ctrl *ctrl, int reg, int val);
  	u32 slave_status;
@@ -48,7 +51,7 @@ restarted and the device came back each time.
  	u32 wr_fifo_depth;
  	bool clock_stop_not_supported;
  	bool sleep_suspended;
-@@ -727,6 +731,35 @@
+@@ -727,6 +731,35 @@ static irqreturn_t qcom_swrm_wake_irq_handler(int irq, void *dev_id)
  	return IRQ_HANDLED;
  }
  
@@ -84,7 +87,7 @@ restarted and the device came back each time.
  static irqreturn_t qcom_swrm_irq_handler(int irq, void *dev_id)
  {
  	struct qcom_swrm_ctrl *ctrl = dev_id;
-@@ -852,6 +885,18 @@
+@@ -852,6 +885,18 @@ static irqreturn_t qcom_swrm_irq_handler(int irq, void *dev_id)
  				/* Wait 3.5ms to clear */
  				usleep_range(3500, 3505);
  				break;
@@ -103,15 +106,15 @@ restarted and the device came back each time.
  			default:
  				dev_err_ratelimited(ctrl->dev,
  						"%s: SWR unknown interrupt value: %d\n",
-@@ -1811,6 +1856,7 @@
+@@ -1811,6 +1856,7 @@ static int __maybe_unused swrm_runtime_resume(struct device *dev)
  			disable_irq_nosync(ctrl->wake_irq);
  	}
  
 +	ctrl->enum_restarts = 0;
  	clk_prepare_enable(ctrl->hclk);
+ 	enable_irq(ctrl->irq);
  
- 	if (ctrl->clock_stop_not_supported) {
-@@ -1846,7 +1892,8 @@
+@@ -1847,7 +1893,8 @@ static int __maybe_unused swrm_runtime_resume(struct device *dev)
  		ctrl->reg_write(ctrl, ctrl->reg_layout[SWRM_REG_INTERRUPT_CLEAR],
  			SWRM_INTERRUPT_STATUS_MASTER_CLASH_DET);
  

@@ -602,10 +602,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/0012-ASoC-qcom-q6asm-dai-Change-some-default-periods.patch`
   source: https://github.com/ROCKNIX/distribution/blob/bcf3b5bc574990b96543484575b06f912153a715/projects/ROCKNIX/devices/SM8250/patches/linux/0012-ASoC-qcom-q6asm-dai-Change-some-default-periods.patch
   upstream: unknown
-- `patches/0062_wsa881x-shared-powerdown-gpio.patch`
-  source: https://github.com/ROCKNIX/distribution/blob/bcf3b5bc574990b96543484575b06f912153a715/projects/ROCKNIX/devices/SM8250/patches/linux/0062_wsa881x-shared-powerdown-gpio.patch
-  upstream: unknown
-  notes: Ported to Linux 7.2's `GPIOD_OUT_LOW` initialization while retaining the non-exclusive request needed by boards whose two amplifiers share one powerdown GPIO.
 - `patches/0100-revert-force-16bit-audio.patch`
   source: https://github.com/ROCKNIX/distribution/blob/bcf3b5bc574990b96543484575b06f912153a715/projects/ROCKNIX/devices/SM8250/patches/linux/0100-revert-force-16bit-audio.patch
   upstream: unknown
@@ -633,9 +629,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   upstream: local
   notes: Rumble report format from the stock Android kernel's hid-ayaneo. Binds on every AYANEO 4001:0428 pad, rumble only on the Pocket MICRO 2.
 - `patches/0304-ASoC-wcd938x-treat-failed-zdet-ramp-as-floating.patch`
-  source: armada
-  upstream: local
-- `patches/0305-backlight-qcom-wled-always-disable-ovp-irq-at-probe.patch`
   source: armada
   upstream: local
 - `patches/0026-dt-bindings-arm-qcom-ids-Add-SoC-ID-for-CQ8725S.patch`
@@ -734,7 +727,7 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/0073-ASoC-wcd939x-add-HPH-PCM-HiFi-mode.patch`
   source: https://github.com/ROCKNIX/distribution/blob/bcf3b5bc574990b96543484575b06f912153a715/projects/ROCKNIX/devices/SM8750/patches/linux/0073-ASoC-wcd939x-add-HPH-PCM-HiFi-mode.patch
   upstream: unknown
-  notes: Armada keeps the HPH PCM remap off the TX device, whose channel ids overlap the HPH ones, and writes the crosstalk coefficients before the compander-off return.
+  notes: Armada keeps the HPH PCM remap off the TX device, whose channel ids overlap the HPH ones, and writes the crosstalk coefficients before the compander-off return. The remap is rebased onto the per-channel SoundWire port switches that 7.3.8 carries.
 - `patches/0081-ASoC-wcd939x-fix-headphone-analog-volume-controls.patch`
   source: armada
   upstream: local
@@ -1081,9 +1074,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/0781-drm-msm-a6xx-Clamp-MX-dependency-vote.patch`
   source: https://git.kernel.org/next/linux-next/c/86f80884fb7f4601a49444a3c36df894b218336e
   upstream: https://lore.kernel.org/r/20260923-hawi-gpu-v1-6-0c3c79a1a470@oss.qualcomm.com
-- `patches/0787-serial-qcom-geni-power-the-console-back-up-on-system.patch`
-  source: https://git.kernel.org/next/linux-next/c/e95442c31ae65b57ddffdfa609531c549055f308
-  upstream: https://patch.msgid.link/20260918-qcom-geni-pm-v1-1-cb587e215607@ixit.cz
 - `patches/0793-usb-dwc3-qcom-Defer-VBUS-override-update-during-syst.patch`
   source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261018143126.3978-1-tvlad744@gmail.com/
   upstream: https://lore.kernel.org/r/20261018143126.3978-1-tvlad744@gmail.com
@@ -1327,7 +1317,7 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/1159-wifi-ath12k-ahb-add-the-WCN7750-hybrid-bus-transport.patch`
   source: https://github.com/RetroidPocket/linux/commit/69b93ff4671eb07c1e81015ed3a0ccc106486a02
   upstream: RetroidPocket downstream tree, not confirmed merged in mainline.
-  notes: Rebased onto Armada Linux 7.3; retain existing WCN7860 and QDSS support. Keep Linux 7.3's IPQ probe and UserPD paths, including its rproc_info locking and descriptor table; add only the WCN7750 branch.
+  notes: Rebased onto Armada Linux 7.3; retain existing WCN7860 and QDSS support. Keep Linux 7.3's IPQ probe and UserPD paths, including its rproc_info locking and descriptor table; add only the WCN7750 branch. The AHB ext NAPI cleanup from 7.3.8 is skipped on the WCN7750 path, where ath12k_pci_free_irq() already frees those NAPIs.
 
 - `patches/1160-wifi-ath12k-unwind-WCN7750-probe-failures.patch`
   source: Armada; review of the RetroidPocket hybrid-bus transport.
@@ -1430,12 +1420,6 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   source: armada
   upstream: local
   notes: Add configurable ADC references and share reset and supply sequencing between probe and resume; existing board defaults are retained.
-- `patches/0831-wifi-ath11k-disable-interrupts-during-firmware-crash.patch`
-  source: https://git.kernel.org/torvalds/c/f7a74e131d3f0de04335dbe278bfb82bdafcdb3e
-  upstream: https://patch.msgid.link/20260726221908.104873-3-julius@bairaktaris.de
-- `patches/0835-wifi-ath11k-fix-unbalanced-IRQ-enable-disable-during.patch`
-  source: https://git.kernel.org/torvalds/c/e56c9d429ba004d5416b03091fd7656187cdcaf1
-  upstream: https://patch.msgid.link/20260928-ath11k-unbalanced-irq-enable-disable-v1-1-75166f534763@oss.qualcomm.com
 - `patches/0848-media-iris-Add-Gen2-firmware-autodetect-and-fallback.patch`
   source: https://git.kernel.org/torvalds/c/a9ff6152780577176fa00fcfa3480e73285099e3
   upstream: unknown

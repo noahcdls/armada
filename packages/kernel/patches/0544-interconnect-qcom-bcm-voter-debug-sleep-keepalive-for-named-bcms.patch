@@ -14,12 +14,13 @@ of each BCM.
 
 Test only.
 ---
+
 diff --git a/drivers/interconnect/qcom/bcm-voter.c b/drivers/interconnect/qcom/bcm-voter.c
-index a2d437a..8e159cf 100644
+index b05350af0320..729d0d1b8fcd 100644
 --- a/drivers/interconnect/qcom/bcm-voter.c
 +++ b/drivers/interconnect/qcom/bcm-voter.c
-@@ -58,6 +58,34 @@ static u64 bcm_div(u64 num, u32 base)
- 	return num;
+@@ -47,6 +47,34 @@ static int cmp_vcd(void *priv, const struct list_head *a, const struct list_head
+ 	return bcm_a->aux_data.vcd - bcm_b->aux_data.vcd;
  }
  
 +/*
@@ -53,7 +54,7 @@ index a2d437a..8e159cf 100644
  /* BCMs with enable_mask use one-hot-encoding for on/off signaling */
  static void bcm_aggregate_mask(struct qcom_icc_bcm *bcm)
  {
-@@ -122,6 +150,12 @@ static void bcm_aggregate(struct qcom_icc_bcm *bcm)
+@@ -111,6 +139,12 @@ static void bcm_aggregate(struct qcom_icc_bcm *bcm)
  		bcm->vote_y[QCOM_ICC_BUCKET_AMC] = 1;
  		bcm->vote_y[QCOM_ICC_BUCKET_WAKE] = 1;
  	}

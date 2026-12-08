@@ -25,8 +25,9 @@ Signed-off-by: Teguh Sobirin <teguh@sobir.in>
 Backport to Armada Linux 7.2.6; retain existing WCN7860 and QDSS support. Keep the 7.2 IPQ probe and UserPD paths; add only the WCN7750 branch.
 Source: https://github.com/RetroidPocket/linux/commit/69b93ff4671eb07c1e81015ed3a0ccc106486a02
 ---
+
 diff --git a/drivers/net/wireless/ath/ath12k/ahb.c b/drivers/net/wireless/ath/ath12k/ahb.c
-index ea7f3e55615d..7d66c994c67f 100644
+index 77dbf799a2ca..efd06163ccf8 100644
 --- a/drivers/net/wireless/ath/ath12k/ahb.c
 +++ b/drivers/net/wireless/ath/ath12k/ahb.c
 @@ -13,9 +13,15 @@
@@ -45,7 +46,7 @@ index ea7f3e55615d..7d66c994c67f 100644
  
  #define ATH12K_IRQ_CE0_OFFSET 4
  #define ATH12K_UPD_IRQ_WRD_LEN  18
-@@ -733,6 +739,690 @@ const struct ath12k_hif_ops ath12k_ahb_hif_ops = {
+@@ -763,6 +769,690 @@ const struct ath12k_hif_ops ath12k_ahb_hif_ops = {
  };
  EXPORT_SYMBOL(ath12k_ahb_hif_ops);
  
@@ -736,7 +737,7 @@ index ea7f3e55615d..7d66c994c67f 100644
  static irqreturn_t ath12k_userpd_irq_handler(int irq, void *data)
  {
  	struct ath12k_base *ab = data;
-@@ -1040,6 +1730,10 @@ static int ath12k_ahb_resource_init(struct ath12k_base *ab)
+@@ -1070,6 +1760,10 @@ static int ath12k_ahb_resource_init(struct ath12k_base *ab)
  	struct resource *mem_res;
  	int ret;
  
@@ -747,7 +748,7 @@ index ea7f3e55615d..7d66c994c67f 100644
  	ab->mem = devm_platform_get_and_ioremap_resource(pdev, 0, &mem_res);
  	if (IS_ERR(ab->mem)) {
  		ret = dev_err_probe(&pdev->dev, PTR_ERR(ab->mem), "ioremap error\n");
-@@ -1101,18 +1795,21 @@ static void ath12k_ahb_resource_deinit(struct ath12k_base *ab)
+@@ -1131,18 +1825,21 @@ static void ath12k_ahb_resource_deinit(struct ath12k_base *ab)
  {
  	struct ath12k_ahb *ab_ahb = ath12k_ab_to_ahb(ab);
  
@@ -774,7 +775,7 @@ index ea7f3e55615d..7d66c994c67f 100644
  }
  
  static enum ath12k_device_family
-@@ -1158,6 +1855,7 @@ static int ath12k_ahb_probe(struct platform_device *pdev)
+@@ -1188,6 +1885,7 @@ static int ath12k_ahb_probe(struct platform_device *pdev)
  
  	ab_ahb = ath12k_ab_to_ahb(ab);
  	ab_ahb->ab = ab;
@@ -782,7 +783,7 @@ index ea7f3e55615d..7d66c994c67f 100644
  	ab->pdev = pdev;
  	platform_set_drvdata(pdev, ab);
  
-@@ -1185,10 +1883,17 @@ static int ath12k_ahb_probe(struct platform_device *pdev)
+@@ -1215,10 +1913,17 @@ static int ath12k_ahb_probe(struct platform_device *pdev)
  	/* Set fixed_mem_region to true for platforms that support fixed memory
  	 * reservation from DT. If memory is reserved from DT for FW, ath12k driver
  	 * need not to allocate memory.
@@ -801,7 +802,7 @@ index ea7f3e55615d..7d66c994c67f 100644
  	ret = ath12k_core_pre_init(ab);
  	if (ret)
  		goto err_core_free;
-@@ -1209,18 +1914,50 @@ static int ath12k_ahb_probe(struct platform_device *pdev)
+@@ -1239,18 +1944,50 @@ static int ath12k_ahb_probe(struct platform_device *pdev)
  
  	ath12k_ahb_init_qmi_ce_config(ab);
  
@@ -862,25 +863,27 @@ index ea7f3e55615d..7d66c994c67f 100644
  	}
  
  	/* Invoke arch_init here so that arch-specific init operations
-@@ -1229,7 +1966,7 @@ static int ath12k_ahb_probe(struct platform_device *pdev)
+@@ -1259,7 +1996,7 @@ static int ath12k_ahb_probe(struct platform_device *pdev)
  	ret = ab_ahb->device_family_ops->arch_init(ab);
  	if (ret) {
  		ath12k_err(ab, "AHB arch_init failed %d\n", ret);
--		goto err_rproc_deconfigure;
+-		goto err_free_ext_napi;
 +		goto err_irq_free;
  	}
  
  	ret = ath12k_core_init(ab);
-@@ -1243,10 +1980,21 @@ static int ath12k_ahb_probe(struct platform_device *pdev)
+@@ -1273,13 +2010,22 @@ static int ath12k_ahb_probe(struct platform_device *pdev)
  err_deinit_arch:
  	ab_ahb->device_family_ops->arch_deinit(ab);
  
+-err_free_ext_napi:
 +err_irq_free:
 +	if (ab->hybrid_bus) {
 +		ath12k_pci_free_irq(ab);
 +		goto err_wcn_rproc_put;
 +	}
-+
+ 	ath12k_ahb_free_ext_napi(ab);
+ 
  err_rproc_deconfigure:
  	mutex_lock(&ath12k_rproc_info_lock);
  	ath12k_ahb_deconfigure_rproc(ab);
@@ -893,7 +896,13 @@ index ea7f3e55615d..7d66c994c67f 100644
  
  err_ce_free:
  	ath12k_ce_free_pipes(ab);
-@@ -1289,9 +2037,16 @@ static void ath12k_ahb_free_resources(struct ath12k_base *ab)
+@@ -1319,13 +2065,21 @@ static void ath12k_ahb_free_resources(struct ath12k_base *ab)
+ 	struct platform_device *pdev = ab->pdev;
+ 	struct ath12k_ahb *ab_ahb = ath12k_ab_to_ahb(ab);
+ 
+-	ath12k_ahb_free_ext_napi(ab);
++	if (!ab->hybrid_bus)
++		ath12k_ahb_free_ext_napi(ab);
  	ath12k_hal_srng_deinit(ab);
  	ath12k_ce_free_pipes(ab);
  	ath12k_ahb_resource_deinit(ab);
@@ -913,7 +922,7 @@ index ea7f3e55615d..7d66c994c67f 100644
  	ab_ahb->device_family_ops->arch_deinit(ab);
  	ath12k_core_free(ab);
  	platform_set_drvdata(pdev, NULL);
-@@ -1304,7 +2059,11 @@ static void ath12k_ahb_remove(struct platform_device *pdev)
+@@ -1338,7 +2092,11 @@ static void ath12k_ahb_remove(struct platform_device *pdev)
  	if (test_bit(ATH12K_FLAG_QMI_FAIL, &ab->dev_flags)) {
  		ath12k_core_stop_cal_restart(ab);
  
@@ -987,7 +996,7 @@ index cdb58b07338f..bdf1e1dd52c9 100644
  
  struct ath12k_ahb_driver {
 diff --git a/drivers/net/wireless/ath/ath12k/wifi7/ahb.c b/drivers/net/wireless/ath/ath12k/wifi7/ahb.c
-index 6e9e9034cba1..628343db7611 100644
+index 6e9e9034cba1..7e8813b6fd66 100644
 --- a/drivers/net/wireless/ath/ath12k/wifi7/ahb.c
 +++ b/drivers/net/wireless/ath/ath12k/wifi7/ahb.c
 @@ -26,6 +26,11 @@ static const struct ath12k_ahb_desc ath12k_wifi7_ahb_desc[] = {
