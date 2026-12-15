@@ -32,11 +32,11 @@ Fixes: 21188e8d6d75 ("usb: dwc3: qcom: Implement glue callbacks to facilitate ru
 Cc: stable@vger.kernel.org
 Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 ---
- drivers/usb/dwc3/dwc3-qcom.c | 67 ++++++++++++++++++++++++++++--------
- 1 file changed, 52 insertions(+), 15 deletions(-)
+ drivers/usb/dwc3/dwc3-qcom.c | 70 ++++++++++++++++++++++++++++--------
+ 1 file changed, 55 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-index ac68b4218b..2997479988 100644
+index 2573c64dae17..696588d6f951 100644
 --- a/drivers/usb/dwc3/dwc3-qcom.c
 +++ b/drivers/usb/dwc3/dwc3-qcom.c
 @@ -10,6 +10,7 @@
@@ -47,7 +47,7 @@ index ac68b4218b..2997479988 100644
  #include <linux/kernel.h>
  #include <linux/interconnect.h>
  #include <linux/platform_device.h>
-@@ -85,6 +86,11 @@ struct dwc3_qcom {
+@@ -96,6 +97,11 @@ struct dwc3_qcom {
  	struct icc_path		*icc_path_apps;
  
  	enum usb_role		current_role;
@@ -59,7 +59,7 @@ index ac68b4218b..2997479988 100644
  };
  
  #define to_dwc3_qcom(d) container_of((d), struct dwc3_qcom, dwc)
-@@ -561,27 +567,40 @@ static int dwc3_qcom_setup_irq(struct dwc3_qcom *qcom, struct platform_device *p
+@@ -676,27 +682,40 @@ static int dwc3_qcom_setup_irq(struct dwc3_qcom *qcom, struct platform_device *p
  static void dwc3_qcom_set_role_notifier(struct dwc3 *dwc, enum usb_role next_role)
  {
  	struct dwc3_qcom *qcom = to_dwc3_qcom(dwc);
@@ -108,7 +108,7 @@ index ac68b4218b..2997479988 100644
  	qcom->current_role = next_role;
  }
  
-@@ -624,6 +643,10 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+@@ -739,6 +758,10 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
  
  	qcom->dev = &pdev->dev;
  
@@ -119,16 +119,25 @@ index ac68b4218b..2997479988 100644
  	qcom->resets = devm_reset_control_array_get_optional_exclusive(dev);
  	if (IS_ERR(qcom->resets)) {
  		return dev_err_probe(&pdev->dev, PTR_ERR(qcom->resets),
-@@ -756,6 +779,8 @@ static int dwc3_qcom_pm_suspend(struct device *dev)
+@@ -888,12 +911,14 @@ static int dwc3_qcom_pm_suspend(struct device *dev)
  	if (ret)
- 		return ret;
+ 		goto undefer;
  
-+	guard(mutex)(&qcom->role_lock);
-+
- 	ret = dwc3_qcom_suspend(qcom, wakeup);
+-	ret = dwc3_qcom_suspend(qcom, wakeup);
++	scoped_guard(mutex, &qcom->role_lock) {
++		ret = dwc3_qcom_suspend(qcom, wakeup);
++		if (!ret)
++			qcom->pm_suspended = true;
++	}
  	if (ret)
- 		return ret;
-@@ -772,17 +797,29 @@ static int dwc3_qcom_pm_resume(struct device *dev)
+ 		goto undefer;
+ 
+-	qcom->pm_suspended = true;
+-
+ 	return 0;
+ 
+ undefer:
+@@ -908,13 +933,28 @@ static int dwc3_qcom_pm_resume(struct device *dev)
  	bool wakeup = device_may_wakeup(dev);
  	int ret;
  
@@ -145,10 +154,7 @@ index ac68b4218b..2997479988 100644
 +	}
  
  	ret = dwc3_pm_resume(&qcom->dwc);
--	if (ret)
--		return ret;
- 
--	return 0;
++
 +	/*
 +	 * Apply a VBUS override update from a role switch that came in while
 +	 * suspended. Do it after the core has resumed, as resuming the gadget
@@ -161,7 +167,6 @@ index ac68b4218b..2997479988 100644
 +		}
 +	}
 +
-+	return ret;
- }
+ 	dwc3_qcom_undefer_mux(qcom);
  
- static void dwc3_qcom_complete(struct device *dev)
+ 	return ret;

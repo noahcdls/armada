@@ -202,6 +202,10 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/0029-Input-edt-ft5x06-add-no_regmap_bulk_read-option.patch`
   source: https://github.com/ROCKNIX/distribution/blob/bcf3b5bc574990b96543484575b06f912153a715/projects/ROCKNIX/devices/SM8750/patches/linux/0029-Input-edt-ft5x06-add-no_regmap_bulk_read-option.patch
   upstream: https://lore.kernel.org/r/20260723-b4-ft5426-v1-3-d4b4e32be042@gmail.com
+- `patches/0030-input-edt-ft5x06-thor-release-contacts-a-frame-leaves-out.patch`
+  source: https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/e54dac93afccf76e5fefe998399b6c1b1a23f3a1/external-and-mods/kernel-sm8550/patches/0030-input-edt-ft5x06-thor-release-contacts-a-frame-leaves-out.patch
+  upstream: local
+  notes: Scoped to focaltech,ft5452 on ayn,thor (lower touchscreen only) instead of all edt-ft5x06 devices on ayn,thor.
 - `patches/0059_AYN-Odin2-Mini--hynitron--cstxxx.patch`
   source: https://github.com/ROCKNIX/distribution/blob/bcf3b5bc574990b96543484575b06f912153a715/projects/ROCKNIX/devices/SM8550/patches/linux/0059_AYN-Odin2-Mini--hynitron--cstxxx.patch
   upstream: unknown
@@ -918,7 +922,7 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   notes: Armada keeps the AYA Space, Menu, LC, and RC auxiliary keys from waking the system.
 - `dts/qcs8550-ayn-common.dtsi.patch`
   source: armada
-  notes: Armada keeps volume-up from waking the system, removes the SDHCI capability mask, and marks the shared RSInput node as connected to the PM8550B haptics device declared in the same common tree; this covers the AYN and Retroid products that inherit both nodes, including Pocket 6 and Nova. Armada also marks PCIe WAKE# active-low, idles the codec rails in LPM during s2idle, and powers RSInput from `vdd_mcu_3v3` instead of the shared `vreg_bob2`, without always-on, so the driver can cut the MCU in suspend.
+  notes: Armada keeps volume-up from waking the system, removes the SDHCI capability mask, and marks the shared RSInput node as connected to the PM8550B haptics device declared in the same common tree; this covers the AYN and Retroid products that inherit both nodes, including Pocket 6 and Nova. Armada also marks PCIe WAKE# active-low, idles the codec rails in LPM during s2idle, and powers RSInput from `vdd_mcu_3v3` instead of the shared `vreg_bob2`, without always-on, so the driver can cut the MCU in suspend. It also sets `link-frequencies` on the DisplayPort output so the link can train at HBR3; without it the msm DP driver caps it at HBR2.
 - `dts/qcs8550-ayn-odin2.dts.patch`
   source: armada
   upstream: local
@@ -934,7 +938,7 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   notes: Armada disables the inherited Pocket 6 PWM backlight and removes its panel reference so Nova uses its panel driver’s DSI backlight. Matches Retroid’s Nova panel wiring: L11B/L12B/L13B for vdd/vddio/vci, GPIO 70/143 fixed regulators for vdd18/vdd28, and rotation 0. Removes the inherited avdd supply and retains Armada DPU dithering and Nova's own ADSP firmware. The ROCKNIX Nova → RP6 → AYN common inheritance remains unchanged for other systems.
 - `dts/qcs8550-ayn-thor.dts.patch`
   source: armada
-  notes: Armada fixes the hall-sensor pinctrl, makes only the lid-open edge wake, corrects touch orientation, and enables DPU dithering on the top panel after copying `dts/qcs8550-ayn-thor.dts`. It also sets `lid-switch` on the power key so it can't wake the device with the lid closed (patches 1306 and 1307).
+  notes: Armada fixes the hall-sensor pinctrl, makes only the lid-open edge wake, corrects touch orientation, and enables DPU dithering on the top panel after copying `dts/qcs8550-ayn-thor.dts`. It also sets `lid-switch` on the power key so it can't wake the device with the lid closed (patches 1306 and 1307). It marks `usb_1` as a Type-C mode switch, so patch 0631 can run USB 2.0 from the UTMI clock while DisplayPort has all four lanes (#959).
 - `dts/sm8650-ayaneo-common.dtsi.patch`
   source: armada
   notes: Armada keeps volume-up from waking the system, wires the upstream SY7758 driver, marks PCIe WAKE# active-low, idles the codec rails in LPM during s2idle, and keeps the RTC offset in an SDAM cell with the alarm enabled after copying `dts/sm8650-ayaneo-common.dtsi`.
@@ -943,12 +947,12 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   notes: Armada selects the accepted Pocket S2 WSA2 sound-card mapping after copying the ROCKNIX DTS.
 - `dts/sm8650-konkr-pf.dts.patch`
   source: armada
-  notes: Armada selects the shared WSA2 channel mapping through a Pocket FIT-specific sound-card compatible and binds `konkr_sysbtn` to the controller MCU UART, and loads its own ADSP firmware, marks the WCD939x headphone jack switches normally-closed so MBHC detects a plug (without them the jack never reports inserted), and sets up RX SoundWire port 9 (PCM timing and format enable) for the HPH PCM path the UCM profile uses. The class-H port (2) is programmed as on stock Android: PCM format, a 64-slot sample interval and a 6-frame SSP period (0086), so its stream starts in phase.
+  notes: Armada selects the shared WSA2 channel mapping through a Pocket FIT-specific sound-card compatible and binds `konkr_sysbtn` to the controller MCU UART, and loads its own ADSP firmware, marks the WCD939x headphone jack switches normally-closed so MBHC detects a plug (without them the jack never reports inserted), and sets up RX SoundWire port 9 (PCM timing and format enable) for the HPH PCM path the UCM profile uses. The class-H port (2) is programmed as on stock Android: PCM format, a 64-slot sample interval and a 6-frame SSP period (0086), so its stream starts in phase. Keeps the shared fan and gamepad supply enabled when the fan stops.
 
 - `patches/0505-arm64-emulate-unaligned-atomics.patch`
   source: https://github.com/bylaws/linux/commit/7ae989a43ae7e3cb8007ac21c28dacc24c9d8320
   upstream: unknown
-  notes: Rebased patch context for Linux 7.2.3 and Armada's compat-input patch; the unaligned-atomic handler is unchanged.
+  notes: Rebased patch context for Linux 7.2.3 and Armada's compat-input patch; the strict split-lock semaphore is a mutex that fails page faults fast, and split operations probe both halves for write first and undo the first half when the second cannot be stored.
 - `patches/0505a-arm64-unaligned-atomics-cover-the-load128-store-exclusive.patch`
   source: armada
   upstream: local
@@ -1077,7 +1081,7 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
 - `patches/0793-usb-dwc3-qcom-Defer-VBUS-override-update-during-syst.patch`
   source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261018143126.3978-1-tvlad744@gmail.com/
   upstream: https://lore.kernel.org/r/20261018143126.3978-1-tvlad744@gmail.com
-  notes: Posted, not yet merged. On SM8750, unplugging USB during s2idle made dwc3-qcom write QSCRATCH with its clocks off and reset the SoC.
+  notes: Rebased onto 0631: `dwc3_qcom_pm_suspend()` takes the role lock with `scoped_guard()` so its error path can still jump to the mux undefer.
 - `patches/0794-soc-qcom-pmic_glink-Hold-back-notifications-over-sys.patch`
   source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261022164151.592-2-tvlad744@gmail.com/
   upstream: https://lore.kernel.org/r/20261022164151.592-2-tvlad744@gmail.com
@@ -1158,10 +1162,89 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   upstream: local
   notes: Adds an optional lid-switch phandle so the power key can't wake the device while the lid is closed (lid sensors only wake on open). Reads the lid through 1306. Enabled on the Duo and Thor.
 
+- `patches/0626-drm-msm-dp-mask-link-interrupts-while-link-clocks-are-off.patch`
+  source: armada
+  upstream: local
+  notes: Fixes a livelock on the AYN Thor when a late IDLE_PATTERN_SENT interrupt latches after a DP unplug has gated the link clocks (#957).
+- `patches/0627-phy-qcom-qmp-combo-leave-the-USB-PCS-alone-in-DP-only-mode.patch`
+  source: https://lore.kernel.org/all/20261103135051.1668-1-26rote@gmail.com/
+  upstream: https://lore.kernel.org/all/20261103135051.1668-1-26rote@gmail.com/
+  notes: Variant of the v3 patch for kernels without the phy-next mux rework (89563a152973), which 7.2 and 7.3 lack, so in DP-only mode USB init/exit only take and drop the common reference and don't count the USB user, and the switch/reconfigure hunks are dropped. Fixes USB and then DP failing after an s2idle resume on the AYN Thor with a 4-lane DP sink attached (#959).
+- `patches/0628-phy-qcom-qmp-combo-dont-disable-the-pipe-clock-when-USB-power-on-fails.patch`
+  source: armada
+  upstream: local
+  notes: Fixes the pipe clock being disabled twice when the USB PCS times out (#959).
+- `patches/0629-usb-dwc3-qcom-check-for-hcd-in-dwc3_qcom_read_usb2_speed.patch`
+  source: https://lore.kernel.org/all/20261126051958.2983579-1-prashanth.k@oss.qualcomm.com/
+  upstream: https://git.kernel.org/next/linux-next/c/d68a0893209244d922ce77d911a7a54b5ddf2abd
+
+- `patches/0630-usb-dwc3-qcom-restore-UTMI-PIPE-clock-on-resume.patch`
+  source: https://lore.kernel.org/all/20261027-dwc3-utmi-resume-v1-1-ca9f0aa65783@gmail.com/
+  upstream: https://lore.kernel.org/all/20261027-dwc3-utmi-resume-v1-1-ca9f0aa65783@gmail.com/
+  notes: Prerequisite for 0631, which is based on it.
+
+- `patches/0631-usb-dwc3-qcom-use-the-UTMI-clock-as-PIPE-clock-in-DisplayPort-only-modes.patch`
+  source: https://lore.kernel.org/all/20261119124558.1548-3-26rote@gmail.com/
+  upstream: https://lore.kernel.org/all/20261119124558.1548-3-26rote@gmail.com/
+  notes: v4, applied unchanged. Only boards whose `usb_1` node has `mode-switch` use it (the Thor, through `dts/qcs8550-ayn-thor.dts.patch`). The dt-binding patch (1/2) is not needed to build. With 0627 the PHY stops the USB3 PIPE clock in DP-only mode; without this the controller then faults on the first s2idle resume (SMMU fault, xHCI Host System Error) and USB stays down until reboot (#959).
+
+- `patches/0632-usb-dwc3-tell-xHCI-that-it-lost-its-state-when-the-core-is-powered-off.patch`
+  source: https://git.kernel.org/next/linux-next/c/7de1b8c87e052a642447be77f2a7553e6016365a
+  upstream: https://git.kernel.org/next/linux-next/c/7de1b8c87e052a642447be77f2a7553e6016365a
+  notes: Context refreshed for 7.3, which lacks the neighbouring `skip_phy_init` field in `struct dwc3`.
+
 - `dts/sm7750-retroidpocket-duo.dts`
   source: armada
   upstream: local
   notes: Standalone Duo board description using the shared IL97680A driver for the bottom panel, with three supplies and normal orientation.
+
+- `dts/sm7750-retroidpocket-duo-lite-plus.dts`
+  source: https://github.com/spycat88/os-build/blob/a1d66cddb35e90c4160afcb53f1ff874a9bfcdbd/kernel/dts/qcom/sm7750-retroidpocket-duo-lite-plus.dts
+  upstream: unknown
+  notes: Use Armada's Duo fallback, Android panel supply limits, a driver-managed touchscreen supply and distinct backlight names.
+
+- `patches/1309-clk-qcom-eliza-support-pwm-on-gp1-and-gp3.patch`
+  source: armada
+  upstream: local
+
+- `patches/1310-dt-bindings-describe-retroid-pocket-duo-lite-plus-and-touch.patch`
+  source: armada
+  upstream: local
+
+- `patches/1311-drm-panel-add-the-retroid-pocket-duo-lite-plus-top-panel.patch`
+  source: https://github.com/spycat88/os-build/blob/1d4ab5e4884522cb6e9755979778eb30caa12d07/kernel/patches/0563-drm-panel-add-the-retroid-pocket-duo-lite-plus-top-panel.patch
+  upstream: unknown
+  notes: Rebase panel registration and orientation lookup onto Linux 7.3 and shorten the vendor sequence comments.
+
+- `patches/1312-drm-panel-add-the-retroid-pocket-duo-lite-plus-bottom-panel.patch`
+  source: https://github.com/spycat88/os-build/blob/1d4ab5e4884522cb6e9755979778eb30caa12d07/kernel/patches/0564-drm-panel-add-the-retroid-pocket-duo-lite-plus-bottom-panel.patch
+  upstream: unknown
+  notes: Rebase panel registration and orientation lookup onto Linux 7.3 and shorten the vendor sequence comments.
+
+- `patches/1313-pwm-clk-park-the-line-in-its-sleep-state-at-zero-duty.patch`
+  source: https://github.com/spycat88/os-build/blob/1d4ab5e4884522cb6e9755979778eb30caa12d07/kernel/patches/0695-pwm-clk-park-the-line-in-its-sleep-state-at-zero-duty.patch
+  upstream: unknown
+
+- `patches/1314-input-himax_hx83112b-add-hx83112a.patch`
+  source: https://github.com/ROCKNIX/distribution/blob/19d2594377f2a5bc529918278f33d40edf2c2c62/projects/ROCKNIX/devices/SM6115/patches/linux/0064-input-himax_hx83112b-add-hx83112a.patch
+  upstream: unknown
+
+- `patches/1315-input-himax-hx83112b-follow-the-panel.patch`
+  source: https://github.com/spycat88/os-build/blob/a1d66cddb35e90c4160afcb53f1ff874a9bfcdbd/kernel/patches/0734-input-himax-hx83112b-follow-the-panel.patch
+  upstream: unknown
+
+- `patches/1316-input-himax-support-vdd-and-label.patch`
+  source: armada
+  upstream: local
+
+- `patches/1317-input-rsinput-add-digital-triggers.patch`
+  source: https://github.com/ROCKNIX/distribution/blob/19d2594377f2a5bc529918278f33d40edf2c2c62/projects/ROCKNIX/devices/SM4450/patches/linux/0059-input-rsinput-add-digital-triggers.patch
+  upstream: unknown
+  notes: Rebase the receive buffer and force feedback context onto Armada's rsinput stack.
+
+- `patches/1318-input-aw86927-support-the-aw8692x-family-and-vendor-waveform-libraries.patch`
+  source: https://github.com/spycat88/os-build/blob/1d4ab5e4884522cb6e9755979778eb30caa12d07/kernel/patches/0772-input-aw86927-support-the-aw8692x-family-and-vendor-waveform-libraries.patch
+  upstream: unknown
 
 - `patches/1100-drm-msm-a6xx-fix-a730-hwcg.patch`
   source: https://git.kernel.org/torvalds/c/01bcc0398f43099acb407a6067481e635c3e1b84
@@ -1408,6 +1491,10 @@ no equivalent submission was found, or a permanent URL to the upstream submissio
   upstream: local
 
 - `patches/1183-wifi-ath12k-associate-WCN7750-as-HE-on-6-GHz.patch`
+  source: armada
+  upstream: local
+
+- `patches/1184-arm64-dts-qcom-eliza-add-adsp-fastrpc.patch`
   source: armada
   upstream: local
 
