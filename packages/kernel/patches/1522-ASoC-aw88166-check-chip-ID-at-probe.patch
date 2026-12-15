@@ -1,0 +1,34 @@
+From 68d4a9000082fb4350843b8227ab84333cd48e52 Mon Sep 17 00:00:00 2001
+From: Marco Giunta <marco_giunta@outlook.it>
+Date: Thu, 26 Nov 2026 22:28:46 +0100
+Subject: [PATCH] ASoC: aw88166: check chip ID at probe
+
+aw88166_init() reads the chip ID register but never compares the value
+with AW88166_CHIP_ID, so probe continues on any device that answers
+the read. Reject unknown IDs with -ENXIO, as aw88399 and aw88261 do,
+and log the chip ID at debug level when the check passes.
+
+Fixes: 94e412c28e61 ("ASoC: codecs: Add aw88166 amplifier driver")
+Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
+Link: https://patch.msgid.link/SN6PR19MB2303BB00EC52FABBC01318C5FC422@SN6PR19MB2303.namprd19.prod.outlook.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ sound/soc/codecs/aw88166.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
+index 3f14b0237aa9..a1eab57dc0e1 100644
+--- a/sound/soc/codecs/aw88166.c
++++ b/sound/soc/codecs/aw88166.c
+@@ -1798,6 +1798,11 @@ static int aw88166_init(struct aw88166 *aw88166, struct i2c_client *i2c, struct
+ 		dev_err(&i2c->dev, "%s read chipid error. ret = %d\n", __func__, ret);
+ 		return ret;
+ 	}
++	if (chip_id != AW88166_CHIP_ID) {
++		dev_err(&i2c->dev, "unsupported chip ID 0x%04x\n", chip_id);
++		return -ENXIO;
++	}
++	dev_dbg(&i2c->dev, "chip ID 0x%04x\n", chip_id);
+ 
+ 	aw_dev = devm_kzalloc(&i2c->dev, sizeof(*aw_dev), GFP_KERNEL);
+ 	if (!aw_dev)

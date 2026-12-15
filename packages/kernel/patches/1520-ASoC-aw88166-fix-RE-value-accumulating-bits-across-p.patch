@@ -1,0 +1,46 @@
+From 3b65a2449b442a5441b827d2336c5d2e522396ed Mon Sep 17 00:00:00 2001
+From: Marco Giunta <marco_giunta@outlook.it>
+Date: Thu, 26 Nov 2026 22:28:43 +0100
+Subject: [PATCH] ASoC: aw88166: fix RE value accumulating bits across profile
+ updates
+
+The RE value is 32 bits wide and split across two registers: ACR1 holds
+the upper 16 bits and ACR2 the lower 16 bits. aw_dev_update_reg_container()
+assembles re_init_val from the profile's ACR1 and ACR2 entries with |=,
+without clearing the previous value first. Since the function runs on
+every firmware update, e.g. on profile switches and start retries, bits
+from earlier values are carried over into the new one.
+
+Clear each half of re_init_val before inserting the new value, so that
+the profile's ACR1/ACR2 entries replace the stored halves instead of
+being merged into them.
+
+Fixes: 94e412c28e61 ("ASoC: codecs: Add aw88166 amplifier driver")
+Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
+Link: https://patch.msgid.link/SN6PR19MB2303BE99A9E0E7C4F64B516CFC422@SN6PR19MB2303.namprd19.prod.outlook.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ sound/soc/codecs/aw88166.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
+index 182c6c7c08f6..039360ae291f 100644
+--- a/sound/soc/codecs/aw88166.c
++++ b/sound/soc/codecs/aw88166.c
+@@ -1000,12 +1000,14 @@ static int aw_dev_update_reg_container(struct aw88166 *aw88166,
+ 		}
+ 
+ 		if (reg_addr == AW88166_ACR1_REG) {
+-			aw88166->re_init_val |= (uint32_t)reg_val << 16;
++			aw88166->re_init_val = (aw88166->re_init_val & AW88166_CALI_RE_HBITS_MASK) |
++						(uint32_t)reg_val << AW88166_CALI_RE_HBITS_SHIFT;
+ 			continue;
+ 		}
+ 
+ 		if (reg_addr == AW88166_ACR2_REG) {
+-			aw88166->re_init_val |= (uint32_t)reg_val;
++			aw88166->re_init_val = (aw88166->re_init_val & AW88166_CALI_RE_LBITS_MASK) |
++						(uint32_t)reg_val << AW88166_CALI_RE_LBITS_SHIFT;
+ 			continue;
+ 		}
+ 

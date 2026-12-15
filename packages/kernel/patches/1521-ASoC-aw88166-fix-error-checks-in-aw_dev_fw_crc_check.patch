@@ -1,0 +1,41 @@
+From 76c9887bd94278b2dbd919f4d777af5cb8c9508e Mon Sep 17 00:00:00 2001
+From: Marco Giunta <marco_giunta@outlook.it>
+Date: Thu, 26 Nov 2026 22:28:45 +0100
+Subject: [PATCH] ASoC: aw88166: fix error checks in aw_dev_fw_crc_check()
+
+aw_dev_fw_crc_check() does not store the return value of the regmap_read()
+of the CRC result, so the error check after it tests the earlier
+regmap_update_bits() call instead. A failed read therefore goes unnoticed,
+and the CRC result is taken from an uninitialized variable.
+
+Store the return value of the read, and check the regmap_update_bits()
+call immediately, before sleeping and reading the result, as the aw883xx
+vendor driver does.
+
+Fixes: 94e412c28e61 ("ASoC: codecs: Add aw88166 amplifier driver")
+Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
+Link: https://patch.msgid.link/SN6PR19MB23031FC6AE5B062E752CDAC0FC422@SN6PR19MB2303.namprd19.prod.outlook.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ sound/soc/codecs/aw88166.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
+index 039360ae291f..3f14b0237aa9 100644
+--- a/sound/soc/codecs/aw88166.c
++++ b/sound/soc/codecs/aw88166.c
+@@ -464,11 +464,13 @@ static int aw_dev_fw_crc_check(struct aw_device *aw_dev)
+ 	/* enable fw crc check */
+ 	ret = regmap_update_bits(aw_dev->regmap, AW88166_CRCCTRL_REG,
+ 		~AW88166_CRC_CODE_EN_MASK, AW88166_CRC_CODE_EN_ENABLE_VALUE);
++	if (ret)
++		return ret;
+ 
+ 	usleep_range(AW88166_2000_US, AW88166_2000_US + 10);
+ 
+ 	/* read crc check result */
+-	regmap_read(aw_dev->regmap, AW88166_HAGCST_REG, &reg_val);
++	ret = regmap_read(aw_dev->regmap, AW88166_HAGCST_REG, &reg_val);
+ 	if (ret)
+ 		return ret;
+ 

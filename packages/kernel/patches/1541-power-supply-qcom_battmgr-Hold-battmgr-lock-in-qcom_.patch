@@ -1,0 +1,52 @@
+From 82d5c85ec288d23ea382644348e9d263b93cdc5a Mon Sep 17 00:00:00 2001
+From: Lee Jones <lee@kernel.org>
+Date: Thu, 3 Dec 2026 16:12:30 +0000
+Subject: [PATCH] power: supply: qcom_battmgr: Hold battmgr->lock in
+ qcom_battmgr_enable_worker()
+
+qcom_battmgr_enable_worker() calls qcom_battmgr_request() without
+acquiring battmgr->lock, racing with concurrent sysfs property queries
+that also use battmgr->ack and battmgr->error and sending overlapping
+requests to PMIC GLINK firmware.
+
+Acquire battmgr->lock around qcom_battmgr_request() in
+qcom_battmgr_enable_worker() and assert the lock in
+qcom_battmgr_request().
+
+Fixes: 29e8142b5623 ("power: supply: Introduce Qualcomm PMIC GLINK power supply")
+Closes: https://sashiko.dev/#/bug/linux-35b68138-5485-48e9-a9ab-df314c5c19ec
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261203161316.319090-10-lee@kernel.org
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+---
+ drivers/power/supply/qcom_battmgr.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 659a00d5d69d..c0198a2cc448 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -352,10 +352,8 @@ static int qcom_battmgr_request(struct qcom_battmgr *battmgr, void *data, size_t
+ 	unsigned long left;
+ 	int ret;
+ 
+-	/*
+-	 * Callers hold @lock, except enable_work, which is disabled before
+-	 * client_gone is set.
+-	 */
++	lockdep_assert_held(&battmgr->lock);
++
+ 	if (battmgr->client_gone)
+ 		return -ENODEV;
+ 
+@@ -1727,7 +1725,9 @@ static void qcom_battmgr_enable_worker(struct work_struct *work)
+ 	};
+ 	int ret;
+ 
++	mutex_lock(&battmgr->lock);
+ 	ret = qcom_battmgr_request(battmgr, &req, sizeof(req));
++	mutex_unlock(&battmgr->lock);
+ 	if (ret)
+ 		dev_err(battmgr->dev, "failed to request power notifications\n");
+ }

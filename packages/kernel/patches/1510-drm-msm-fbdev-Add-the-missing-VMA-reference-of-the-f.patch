@@ -1,0 +1,67 @@
+From 8b928c37949aa05c1fba82d9950ce0be731dfae6 Mon Sep 17 00:00:00 2001
+From: Vladimir Zapolskiy <vz@kernel.org>
+Date: Thu, 26 Nov 2026 19:05:35 +0200
+Subject: [PATCH] drm/msm: fbdev: Add the missing VMA reference of the
+ framebuffer
+
+A VMA reference of the framebuffer buffer object is dropped on the probe
+error path, like msm_framebuffer_cleanup() does, but the reference is
+never taken, and the VMA reference count underflows on the following
+deletion of the temporary GEM handle.
+
+The missing reference also affects a successful probe: the KMS VMA is
+torn down, when the VMA reference count drops to zero, which happens on
+deletion of the temporary GEM handle at the end of the probe. Then
+fbi->fix.smem_start points to an unmapped address, and on fbdev
+destruction msm_gem_unpin_iova() finds no VMA and does not drop the pin,
+unless the framebuffer is prepared for scanout at that time.
+
+Take a VMA reference before pinning the framebuffer on probe, like
+msm_framebuffer_prepare() does, and drop it after unpinning on fbdev
+destruction.
+
+Fixes: eb714953c441 ("drm/msm: fbdev: Use a DRM client buffer")
+Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/773608/
+Link: https://lore.kernel.org/r/20261126170535.361985-3-vz@kernel.org
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ drivers/gpu/drm/msm/msm_fbdev.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/msm_fbdev.c b/drivers/gpu/drm/msm/msm_fbdev.c
+index 9867d5a7b69d..33046405fd60 100644
+--- a/drivers/gpu/drm/msm/msm_fbdev.c
++++ b/drivers/gpu/drm/msm/msm_fbdev.c
+@@ -50,6 +50,7 @@ static void msm_fbdev_fb_destroy(struct fb_info *info)
+ 
+ 	msm_gem_put_vaddr(bo);
+ 	msm_gem_unpin_iova(bo, priv->kms->vm);
++	msm_gem_vma_put(bo);
+ 
+ 	drm_client_buffer_delete(helper->buffer);
+ 	drm_client_release(&helper->client);
+@@ -144,10 +145,11 @@ int msm_fbdev_driver_fbdev_probe(struct drm_fb_helper *helper,
+ 	 * in panic (ie. lock-safe, etc) we could avoid pinning the
+ 	 * buffer now:
+ 	 */
++	msm_gem_vma_get(bo);
+ 	ret = msm_gem_get_and_pin_iova(bo, priv->kms->vm, &paddr);
+ 	if (ret) {
+ 		drm_err(dev, "failed to get buffer obj iova: %d\n", ret);
+-		goto err_drm_client_buffer_delete;
++		goto err_msm_gem_vma_put;
+ 	}
+ 
+ 	DBG("fbi=%p, dev=%p", fbi, dev);
+@@ -183,8 +185,8 @@ int msm_fbdev_driver_fbdev_probe(struct drm_fb_helper *helper,
+ 
+ err_msm_gem_unpin:
+ 	msm_gem_unpin_iova(bo, priv->kms->vm);
++err_msm_gem_vma_put:
+ 	msm_gem_vma_put(bo);
+-err_drm_client_buffer_delete:
+ 	drm_client_buffer_delete(buffer);
+ err_drm_gem_handle_delete:
+ 	drm_gem_handle_delete(file, handle);

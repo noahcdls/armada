@@ -1,0 +1,62 @@
+From c08e61684c8f977d0c4e3ca4539b221bddebdace Mon Sep 17 00:00:00 2001
+From: Vladimir Zapolskiy <vz@kernel.org>
+Date: Thu, 26 Nov 2026 19:05:34 +0200
+Subject: [PATCH] drm/msm: fbdev: Unpin the framebuffer buffer object on
+ destroy
+
+The fbdev emulation pins the framebuffer buffer object in the KMS
+address space and maps it on probe, however on fbdev destruction only
+the mapping is released, and the buffer object is freed while still
+pinned. For instance on removal of a DSI panel driver module, which
+unbinds the MSM DRM driver, the next warning message is displayed:
+
+  msm_obj->pin_count
+  WARNING: drivers/gpu/drm/msm/msm_gem.c:173 at update_lru_locked+0x90/0x98
+  Call trace:
+   update_lru_locked+0x90/0x98 (P)
+   put_pages+0x8c/0x104
+   msm_gem_free_object+0x1bc/0x244
+   drm_gem_object_free+0x1c/0x30
+   drm_client_buffer_delete+0xd4/0xf8
+   msm_fbdev_fb_destroy+0x54/0x6c
+   put_fb_info+0x48/0x84
+   unregister_framebuffer+0x88/0xf8
+   drm_fb_helper_unregister_info+0x14/0x20
+   drm_fbdev_client_unregister+0x18/0x34
+   drm_client_dev_unregister+0x80/0xfc
+   drm_dev_unregister+0x24/0x98
+   msm_drm_uninit.isra.0+0x8c/0xcc
+
+Unpin the buffer object on fbdev destruction in the same way as it is
+done on the error path of the fbdev probe.
+
+Fixes: 940b869c2f2f ("drm/msm: Implement fbdev emulation as in-kernel client")
+Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/773607/
+Link: https://lore.kernel.org/r/20261126170535.361985-2-vz@kernel.org
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ drivers/gpu/drm/msm/msm_fbdev.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/gpu/drm/msm/msm_fbdev.c b/drivers/gpu/drm/msm/msm_fbdev.c
+index dd6d6c507d77..9867d5a7b69d 100644
+--- a/drivers/gpu/drm/msm/msm_fbdev.c
++++ b/drivers/gpu/drm/msm/msm_fbdev.c
+@@ -41,6 +41,7 @@ static int msm_fbdev_mmap(struct fb_info *info, struct vm_area_struct *vma)
+ static void msm_fbdev_fb_destroy(struct fb_info *info)
+ {
+ 	struct drm_fb_helper *helper = (struct drm_fb_helper *)info->par;
++	struct msm_drm_private *priv = helper->dev->dev_private;
+ 	struct drm_gem_object *bo = msm_framebuffer_bo(helper->fb, 0);
+ 
+ 	DBG();
+@@ -48,6 +49,7 @@ static void msm_fbdev_fb_destroy(struct fb_info *info)
+ 	drm_fb_helper_fini(helper);
+ 
+ 	msm_gem_put_vaddr(bo);
++	msm_gem_unpin_iova(bo, priv->kms->vm);
+ 
+ 	drm_client_buffer_delete(helper->buffer);
+ 	drm_client_release(&helper->client);

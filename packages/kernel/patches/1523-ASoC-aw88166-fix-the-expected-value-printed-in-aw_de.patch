@@ -1,0 +1,39 @@
+From eaf40249449c89b47a2e28a3ece94378a8f72d50 Mon Sep 17 00:00:00 2001
+From: Marco Giunta <marco_giunta@outlook.it>
+Date: Thu, 26 Nov 2026 22:28:48 +0100
+Subject: [PATCH] ASoC: aw88166: fix the expected value printed in
+ aw_dev_check_sysst() error
+
+aw_dev_check_sysst() selects the expected system status in check_val
+depending on whether the noise gate is enabled
+(AW88166_BIT_SYSST_SWS_CHECK vs AW88166_BIT_SYSST_NOSWS_CHECK).
+The value read from the SYSST register is then compared against check_val,
+and the function returns an error if they don't match.
+
+The error message, however, always prints AW88166_BIT_SYSST_NOSWS_CHECK
+as the expected value instead of check_val, so the log is wrong whenever
+the two differ.
+
+Fix this discrepancy by printing check_val.
+
+Fixes: 94e412c28e61 ("ASoC: codecs: Add aw88166 amplifier driver")
+Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
+Link: https://patch.msgid.link/SN6PR19MB2303E13C47AD89DDFF4F7192FC422@SN6PR19MB2303.namprd19.prod.outlook.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ sound/soc/codecs/aw88166.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
+index a1eab57dc0e1..0713a90aada1 100644
+--- a/sound/soc/codecs/aw88166.c
++++ b/sound/soc/codecs/aw88166.c
+@@ -208,7 +208,7 @@ static int aw_dev_check_sysst(struct aw_device *aw_dev)
+ 
+ 		if ((reg_val & (~AW88166_BIT_SYSST_CHECK_MASK) & check_val) != check_val) {
+ 			dev_err(aw_dev->dev, "check sysst fail, cnt=%d, reg_val=0x%04x, check:0x%x",
+-				i, reg_val, AW88166_BIT_SYSST_NOSWS_CHECK);
++				i, reg_val, check_val);
+ 			usleep_range(AW88166_2000_US, AW88166_2000_US + 10);
+ 		} else {
+ 			return 0;
